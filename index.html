@@ -55,7 +55,7 @@ body {
 button, input, select { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.wrap { max-width: 1180px; margin: 0 auto; display: grid; gap: 20px; }
+.wrap { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 
 header.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 20px; }
 h1 { font-family: var(--font-display); font-weight: 700; font-size: 2.1rem; line-height: 1; margin: 0; letter-spacing: .01em; text-transform: uppercase; }
@@ -179,6 +179,40 @@ details.roster-text textarea { width: 100%; min-height: 9em; border: 1px solid v
 .pcard li span { overflow-wrap: anywhere; }
 .pcard .bench { font-size: .78rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 5px; }
 .empty { color: var(--muted); padding: 24px 8px; text-align: center; }
+
+/* stars */
+:root { --st-blue: #2b63d9; --st-white: #ffffff; --st-white-edge: #9aa6b3; --st-red: #d0342c; --st-grey: #8b949e; --st-gold: #d9a21b; }
+.star { width: 20px; height: 20px; display: inline-block; flex: none; }
+.star path { stroke-width: 1.4; stroke-linejoin: round; }
+.star-legend { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.star-legend .pill { font-weight: 600; }
+.star-legend .pill.used-up { opacity: .55; }
+.srow { display: grid; grid-template-columns: minmax(110px, 1fr) auto; gap: 6px 12px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.srow:last-child { border-bottom: 0; }
+.srow .who { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.star-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+.star-btn { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 4px 10px 4px 6px; font-size: .82rem; font-weight: 600; color: var(--muted); }
+.star-btn[aria-pressed="true"] { border-color: var(--ink); color: var(--ink); background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--ink); }
+.star-btn:disabled { opacity: .35; cursor: not-allowed; }
+.star-btn:not([aria-pressed="true"]) .star { opacity: .55; }
+@media (max-width: 640px) { .srow { grid-template-columns: minmax(0, 1fr); } }
+.season { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); }
+.season-h { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; text-transform: uppercase; letter-spacing: .04em; }
+table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-variant-numeric: tabular-nums; }
+.tally th, .tally td { border-bottom: 1px solid var(--line); padding: 6px 8px; text-align: center; font-size: .9rem; }
+.tally th:first-child, .tally td:first-child { text-align: left; font-weight: 600; }
+.tally thead th { background: var(--surface-2); font-size: .78rem; }
+.tally thead th .star { width: 18px; height: 18px; vertical-align: -4px; }
+.tally td.zero { color: var(--muted); opacity: .5; }
+#season { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.games { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.game { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; background: var(--surface-2); display: grid; gap: 6px; }
+.game-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 10px; align-items: center; }
+.game-head b { font-family: var(--font-display); font-size: 1rem; letter-spacing: .03em; text-transform: uppercase; }
+.game-head span.d { color: var(--muted); font-size: .85rem; margin-left: 6px; }
+.game-awards { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: .86rem; }
+.game-awards span { display: inline-flex; align-items: center; gap: 4px; }
+.game-awards .star { width: 16px; height: 16px; }
 .toast { white-space: pre-line; font-size: .85rem; color: var(--a); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -262,6 +296,29 @@ details.roster-text textarea { width: 100%; min-height: 9em; border: 1px solid v
       </div>
     </section>
   </div>
+
+  <section class="panel" aria-labelledby="stars-h">
+    <div class="panel-head">
+      <h2 id="stars-h">Game stars</h2>
+      <span class="count" id="stars-count"></span>
+    </div>
+    <div class="star-legend" id="star-legend"></div>
+    <div id="star-rows"></div>
+    <div class="export-fields">
+      <label class="field"><span class="label">Game</span><input id="star-game" placeholder="Game 1"></label>
+      <label class="field"><span class="label">Date</span><input id="star-date" type="date"></label>
+    </div>
+    <div class="btn-row">
+      <button class="btn primary" id="star-log" type="button">Log game</button>
+      <button class="btn" id="star-clear" type="button">Clear picks</button>
+      <span class="export-status" id="star-status" aria-live="polite"></span>
+    </div>
+
+    <div class="season">
+      <h3 class="season-h">Season stars</h3>
+      <div id="season"></div>
+    </div>
+  </section>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -616,7 +673,91 @@ details.roster-text textarea { width: 100%; min-height: 9em; border: 1px solid v
     el.innerHTML = html;
   }
 
-  function render() { renderRoster(); renderRotation(); }
+  // ---------- game stars ----------
+  const STARS = [
+    { key: 'blue', label: 'Blue', for: 'Effort' },
+    { key: 'white', label: 'White', for: 'Christlikeness' },
+    { key: 'red', label: 'Red', for: 'Defense' },
+    { key: 'grey', label: 'Grey', for: 'Offense' },
+    { key: 'gold', label: 'Gold', for: 'Sportsmanship' },
+  ];
+  const PER_COLOR = 2;
+  const starSvg = key => `<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.6.9-4.8 4.6 1.2 6.6L12 17.5l-5.9 3.2 1.2-6.6-4.8-4.6 6.6-.9z" fill="var(--st-${key})" stroke="var(--st-${key === 'white' ? 'white-edge' : key})"/></svg>`;
+  const starOf = key => STARS.find(s => s.key === key);
+  let starConfirm = null; // {type:'replace'|'remove', id, until}
+
+  function ensureStars() {
+    state.stars = Object.assign({ draft: {}, game: '', date: '', games: [] }, state.stars || {});
+    if (!Array.isArray(state.stars.games)) state.stars.games = [];
+    if (!state.stars.date) state.stars.date = todayISO();
+  }
+  // Players shown for stars: everyone marked here, plus anyone already picked (e.g. while editing an old game).
+  const starPlayers = () => state.players.filter(p => p.present || (state.stars.draft || {})[p.id]);
+  const nextGameLabel = () => {
+    const taken = new Set(state.stars.games.map(g => g.label.toLowerCase()));
+    const nums = state.stars.games.map(g => +((/^game\s+(\d+)$/i.exec(g.label) || [])[1] || 0));
+    let n = Math.max(state.stars.games.length, ...nums, 0) + 1;
+    while (taken.has(('game ' + n))) n++;
+    return `Game ${n}`;
+  };
+  const gameLabel = () => (state.stars.game || '').trim() || nextGameLabel();
+
+  function renderStars() {
+    ensureStars();
+    const s = state.stars, pl = starPlayers();
+    const used = {}; STARS.forEach(t => { used[t.key] = 0; });
+    Object.values(s.draft).forEach(k => { if (k in used) used[k]++; });
+    const given = Object.keys(s.draft).length;
+    $('#stars-count').textContent = `${given} of ${STARS.length * PER_COLOR} given`;
+    $('#star-legend').innerHTML = STARS.map(t => `<span class="pill ${used[t.key] >= PER_COLOR ? 'used-up' : ''}">${starSvg(t.key)}${t.label} · ${t.for} <span class="count">${PER_COLOR - used[t.key]} left</span></span>`).join('');
+    $('#star-rows').innerHTML = pl.length ? pl.map(p => `
+      <div class="srow">
+        <span class="who">${p.num ? '#' + esc(p.num) + ' ' : ''}${esc(p.name || 'Player')}</span>
+        <div class="star-pick" role="group" aria-label="Star for ${esc(p.name || 'Player')}">
+          ${STARS.map(t => {
+            const on = s.draft[p.id] === t.key;
+            const full = !on && used[t.key] >= PER_COLOR;
+            return `<button type="button" class="star-btn" data-pid="${p.id}" data-star="${t.key}" aria-pressed="${on}" ${full ? 'disabled' : ''} title="${t.label}: ${t.for}${full ? ' (both given)' : ''}">${starSvg(t.key)}${t.label}</button>`;
+          }).join('')}
+        </div>
+      </div>`).join('') : `<div class="empty">Mark players as here in the roster to give out stars.</div>`;
+    const gi = $('#star-game'), di = $('#star-date');
+    if (document.activeElement !== gi) gi.value = s.game || '';
+    gi.placeholder = nextGameLabel();
+    if (document.activeElement !== di) di.value = s.date || '';
+    const exists = s.games.find(g => g.label.toLowerCase() === gameLabel().toLowerCase());
+    const confirmReplace = starConfirm && starConfirm.type === 'replace' && starConfirm.until > Date.now();
+    $('#star-log').textContent = exists ? (confirmReplace ? `Tap again to replace ${exists.label}` : `Update ${exists.label}`) : `Log ${gameLabel()}`;
+    renderSeason();
+  }
+
+  function renderSeason() {
+    const s = state.stars, el = $('#season');
+    if (!s.games.length) { el.innerHTML = `<p class="hint">No games logged yet. Pick stars above and press Log game. Totals for the season show up here.</p>`; return; }
+    const people = new Map();
+    state.players.forEach(p => people.set(p.id, { name: p.name || 'Player', counts: {} }));
+    s.games.forEach(g => g.awards.forEach(a => {
+      if (!people.has(a.pid)) people.set(a.pid, { name: a.name || 'Player', counts: {} });
+      const c = people.get(a.pid).counts; c[a.star] = (c[a.star] || 0) + 1;
+    }));
+    let html = `<div class="grid-wrap"><table class="tally"><thead><tr><th scope="col">Player</th>${STARS.map(t => `<th scope="col" title="${t.for}">${starSvg(t.key)}<br>${t.for}</th>`).join('')}<th scope="col">Total</th></tr></thead><tbody>`;
+    for (const [, v] of people) {
+      const tot = STARS.reduce((a, t) => a + (v.counts[t.key] || 0), 0);
+      html += `<tr><td>${esc(v.name)}</td>${STARS.map(t => { const n = v.counts[t.key] || 0; return `<td class="${n ? '' : 'zero'}">${n || '·'}</td>`; }).join('')}<td><b>${tot}</b></td></tr>`;
+    }
+    html += `</tbody></table></div><div class="games">`;
+    const sorted = s.games.slice().sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.loggedAt - a.loggedAt);
+    for (const g of sorted) {
+      const confirmRemove = starConfirm && starConfirm.type === 'remove' && starConfirm.id === g.id && starConfirm.until > Date.now();
+      html += `<div class="game"><div class="game-head"><span><b>${esc(g.label)}</b><span class="d">${esc(fmtDate(g.date))}</span></span>
+        <span class="btn-row"><button class="btn small" type="button" data-game-edit="${g.id}">Edit</button>
+        <button class="btn small" type="button" data-game-remove="${g.id}">${confirmRemove ? 'Tap again to remove' : 'Remove'}</button></span></div>
+        <div class="game-awards">${g.awards.length ? g.awards.map(a => `<span>${starSvg(a.star)}${esc(a.name)}</span>`).join('') : '<span class="hint">No stars given</span>'}</div></div>`;
+    }
+    el.innerHTML = html + '</div>';
+  }
+
+  function render() { renderRoster(); renderRotation(); renderStars(); }
 
   // ---------- events ----------
   function touched() { if (state.sample) state.sample = false; }
@@ -643,7 +784,7 @@ details.roster-text textarea { width: 100%; min-height: 9em; border: 1px solid v
     if (!isName && !isNum) return;
     const p = byId(e.target.closest('.prow').dataset.id);
     if (isName) p.name = e.target.value; else p.num = e.target.value.trim();
-    touched(); save(); renderRotation();
+    touched(); save(); renderRotation(); renderStars();
   });
 
   // ---------- game sheet PDF ----------
@@ -878,6 +1019,53 @@ details.roster-text textarea { width: 100%; min-height: 9em; border: 1px solid v
     save(); render(); showBackup();
     build(false);
     say(`Roster replaced with ${players.length} players.`);
+  });
+
+  // ---------- stars events ----------
+  const starSay = (t, err) => { const el = $('#star-status'); el.textContent = t; el.classList.toggle('err', !!err); };
+  $('#star-rows').addEventListener('click', e => {
+    const b = e.target.closest('.star-btn'); if (!b || b.disabled) return;
+    const d = state.stars.draft;
+    if (d[b.dataset.pid] === b.dataset.star) delete d[b.dataset.pid]; else d[b.dataset.pid] = b.dataset.star;
+    starSay(''); save(); renderStars();
+  });
+  $('#star-game').addEventListener('input', e => { state.stars.game = e.target.value; starConfirm = null; save(); renderStars(); });
+  $('#star-date').addEventListener('input', e => { state.stars.date = e.target.value; save(); });
+  $('#star-clear').addEventListener('click', () => { state.stars.draft = {}; starSay(''); save(); renderStars(); });
+  $('#star-log').addEventListener('click', () => {
+    const s = state.stars, label = gameLabel();
+    const awards = starPlayers().filter(p => s.draft[p.id]).map(p => ({ pid: p.id, name: p.name || 'Player', star: s.draft[p.id] }));
+    if (!awards.length) { starSay('Pick at least one star before logging.', true); return; }
+    const existing = s.games.find(g => g.label.toLowerCase() === label.toLowerCase());
+    if (existing && !(starConfirm && starConfirm.type === 'replace' && starConfirm.until > Date.now())) {
+      starConfirm = { type: 'replace', until: Date.now() + 5000 }; renderStars();
+      starSay(`${existing.label} is already logged. Tap again to replace it.`); return;
+    }
+    const game = { id: existing ? existing.id : uid(), label, date: s.date || todayISO(), awards, loggedAt: Date.now() };
+    s.games = s.games.filter(g => g.id !== game.id).concat(game);
+    s.draft = {}; s.game = ''; starConfirm = null;
+    save(); renderStars();
+    starSay(`${label} logged with ${awards.length} star${awards.length === 1 ? '' : 's'}.`);
+  });
+  $('#season').addEventListener('click', e => {
+    const s = state.stars;
+    const rm = e.target.closest('[data-game-remove]'), ed = e.target.closest('[data-game-edit]');
+    if (rm) {
+      const id = rm.dataset.gameRemove;
+      if (starConfirm && starConfirm.type === 'remove' && starConfirm.id === id && starConfirm.until > Date.now()) {
+        const g = s.games.find(x => x.id === id);
+        s.games = s.games.filter(x => x.id !== id); starConfirm = null; save();
+        starSay(g ? `${g.label} removed.` : '');
+      } else starConfirm = { type: 'remove', id, until: Date.now() + 5000 };
+      renderStars();
+    } else if (ed) {
+      const g = s.games.find(x => x.id === ed.dataset.gameEdit); if (!g) return;
+      s.draft = {}; g.awards.forEach(a => { s.draft[a.pid] = a.star; });
+      s.game = g.label; s.date = g.date; starConfirm = null;
+      save(); render();
+      starSay(`Editing ${g.label}. Change the stars, then press Update.`);
+      $('#stars-h').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   });
 
   render();
