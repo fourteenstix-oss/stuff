@@ -270,6 +270,7 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
         <span class="count" id="present-count"></span>
       </div>
       <p class="hint" id="sample-hint" hidden>Sample players are loaded. Rename them, set positions and grades. Changes save automatically.</p>
+      <p class="hint">Positions: <b>1</b> point guard · <b>2</b> and <b>3</b> wings · <b>4</b> and <b>5</b> forwards. Grades: A, B, C.</p>
       <p class="save-status" id="save-status" aria-live="polite"></p>
       <div class="notice" id="backup-box" hidden>
         <span id="backup-text"></span>
@@ -285,7 +286,7 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
       </div>
       <details class="roster-text" id="roster-text-box">
         <summary>Roster as text (copy or paste)</summary>
-        <p class="hint">One player per line: number, name, position, grade. Example: <code>#12 Ava, PG, A</code>. Copy it to your notes as a backup, or paste a list to replace the roster.</p>
+        <p class="hint">One player per line: number, name, position, grade. Example: <code>#12 Ava, 1, A</code>. Copy it to your notes as a backup, or paste a list to replace the roster.</p>
         <textarea id="roster-text" aria-label="Roster as text" spellcheck="false"></textarea>
         <div class="btn-row">
           <button class="btn small" id="roster-text-copy" type="button">Copy</button>
@@ -364,6 +365,10 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
       <h2>Plays</h2>
       <p class="hint">Two plays for each kind of defense, built for the spots on your game sheet: <b>1</b> is your point guard (P), <b>2</b> and <b>3</b> are wings (W), <b>4</b> and <b>5</b> are forwards (F). Step through each one with the buttons under the court.</p>
       <div class="play-key" id="play-key"></div>
+      <div class="btn-row">
+        <button class="btn primary" id="plays-pdf" type="button">Download plays PDF</button>
+        <span class="export-status" id="plays-pdf-status" aria-live="polite"></span>
+      </div>
     </section>
     <div id="plays"></div>
   </div>
@@ -373,13 +378,16 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
 <script>
 (() => {
   const PERIODS = 6, ON = 5;
-  const POS = ['PG', 'SG', 'F'];
-  const POS_ORDER = { PG: 0, SG: 1, F: 2 };
+  // Positions are numbered 1-5 (1 = point guard, 2-3 = wings, 4-5 = forwards), matching the plays.
+  const POS = ['1', '2', '3', '4', '5'];
+  const POS_ORDER = { 1: 0, 2: 1, 3: 2, 4: 3, 5: 4 };
+  const POS_NAME = { 1: 'Point guard', 2: 'Wing', 3: 'Wing', 4: 'Forward', 5: 'Forward' };
+  const LEGACY_POS = { PG: ['1'], SG: ['2', '3'], F: ['4', '5'] };
   const ABIL = ['A', 'B', 'C'];
   const AVAL = { A: 3, B: 2, C: 1 };
-  const SLOTS = ['PG', 'SG', 'SG', 'F', 'F'];
-  // Cost of playing a player of position X in slot Y.
-  const SLOT_COST = { PG: { PG: 0, SG: 1, F: 4 }, SG: { PG: 1, SG: 0, F: 1 }, F: { PG: 4, SG: 1, F: 0 } };
+  const SLOTS = ['1', '2', '3', '4', '5'];
+  // Cost of playing a player of position X in slot Y: one step away costs 1, the 1 playing the 5 costs 4.
+  const slotCost = (pos, slot) => Math.abs(+pos - +slot);
   const KEY = 'hoops-rotation-v1';
 
   // ---------- permutations / slot fitting ----------
@@ -394,26 +402,37 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
     let best = null, bc = Infinity;
     for (const p of PERMS) {
       let c = 0;
-      for (let i = 0; i < positions.length; i++) c += SLOT_COST[positions[i]][SLOTS[p[i]]];
+      for (let i = 0; i < positions.length; i++) c += slotCost(positions[i], SLOTS[p[i]]);
       if (c < bc) { bc = c; best = p; }
     }
     return { cost: bc, slots: positions.map((_, i) => SLOTS[best[i]]) };
   }
   const fitMemo = new Map();
-  function fitCostCounts(nPG, nSG, nF) {
-    const k = nPG * 100 + nSG * 10 + nF;
-    if (!fitMemo.has(k)) {
-      const pos = [...Array(nPG).fill('PG'), ...Array(nSG).fill('SG'), ...Array(nF).fill('F')];
-      fitMemo.set(k, pos.length === 5 ? bestSlots(pos).cost : 99);
-    }
+  function fitCost(positions) {
+    const k = positions.slice().sort().join('');
+    if (!fitMemo.has(k)) fitMemo.set(k, positions.length === 5 ? bestSlots(positions).cost : 99);
     return fitMemo.get(k);
+  }
+  // Older saved rosters used PG / SG / F. Convert them to 1-5 (wings and forwards alternate 2/3 and 4/5).
+  function migratePositions(st) {
+    if (!st || !Array.isArray(st.players)) return;
+    const seen = { PG: 0, SG: 0, F: 0 };
+    st.players.forEach(p => {
+      if (LEGACY_POS[p.pos]) { const opts = LEGACY_POS[p.pos]; p.pos = opts[seen[p.pos]++ % opts.length]; }
+      else if (!POS.includes(String(p.pos))) p.pos = '3';
+      else p.pos = String(p.pos);
+    });
+    if (st.sheet && st.sheet.v !== 2) {
+      st.sheet.mark = 'x'; st.sheet.v = 2;
+      const sel = document.getElementById('mark-style'); if (sel) sel.value = 'x';
+    }
   }
 
   // ---------- state ----------
   const uid = () => Math.random().toString(36).slice(2, 9);
   const SAMPLE = [
-    ['Maya', 'PG', 'A'], ['Jordan', 'PG', 'B'], ['Eli', 'SG', 'A'], ['Sofia', 'SG', 'B'], ['Theo', 'SG', 'B'],
-    ['Nora', 'SG', 'C'], ['Isaac', 'F', 'A'], ['Ruby', 'F', 'B'], ['Owen', 'F', 'C'], ['Lena', 'F', 'C'],
+    ['Maya', '1', 'A'], ['Jordan', '1', 'B'], ['Eli', '2', 'A'], ['Sofia', '2', 'B'], ['Theo', '3', 'B'],
+    ['Nora', '3', 'C'], ['Isaac', '4', 'A'], ['Ruby', '4', 'B'], ['Owen', '5', 'C'], ['Lena', '5', 'C'],
   ];
   function sampleState() {
     return {
@@ -505,8 +524,7 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
     const rec = (start, chosen) => {
       if (chosen.length === 5) {
         const ps = chosen.map(i => list[i]);
-        const cnt = { PG: 0, SG: 0, F: 0 }; ps.forEach(p => cnt[p.pos]++);
-        const s = ps.reduce((a, p) => a + AVAL[p.abil], 0) * 10 - fitCostCounts(cnt.PG, cnt.SG, cnt.F) * 6
+        const s = ps.reduce((a, p) => a + AVAL[p.abil], 0) * 10 - fitCost(ps.map(p => p.pos)) * 6
           - ps.reduce((a, p) => a + rosterIndex(p.id), 0) * 0.001;
         if (s > bs) { bs = s; best = ps; }
         return;
@@ -521,13 +539,13 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
   function score(m, pl) {
     const n = pl.length; let s = 0; const sums = [];
     for (let k = 0; k < 5; k++) {
-      let pg = 0, sg = 0, f = 0, ab = 0, c = 0;
+      let ab = 0, c = 0; const ps = [];
       for (let i = 0; i < n; i++) if (m[i][k]) {
         const p = pl[i];
-        if (p.pos === 'PG') pg++; else if (p.pos === 'SG') sg++; else f++;
+        ps.push(p.pos);
         ab += AVAL[p.abil]; if (p.abil === 'C') c++;
       }
-      s += fitCostCounts(pg, sg, f) * 10;
+      s += fitCost(ps) * 10;
       if (c > 2) s += (c - 2) * 12;
       sums.push(ab);
     }
@@ -627,7 +645,7 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
           <button class="icon-btn" data-act="del" type="button" aria-label="Remove player">✕</button>
         </div>
         <div class="seg pos" role="group" aria-label="Position">
-          ${POS.map(v => `<button type="button" data-field="pos" data-v="${v}" aria-pressed="${p.pos === v}">${v}</button>`).join('')}
+          ${POS.map(v => `<button type="button" data-field="pos" data-v="${v}" aria-pressed="${p.pos === v}" title="${POS_NAME[v]}">${v}</button>`).join('')}
         </div>
         <div class="seg abil abil-seg" role="group" aria-label="Grade">
           ${ABIL.map(v => `<button type="button" data-field="abil" data-v="${v}" aria-pressed="${p.abil === v}">${v}</button>`).join('')}
@@ -645,12 +663,11 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
     const slotOf = {}; on.forEach((p, i) => { slotOf[p.id] = slots[i]; });
     const mix = { A: 0, B: 0, C: 0 }; on.forEach(p => mix[p.abil]++);
     const strength = on.reduce((a, p) => a + AVAL[p.abil], 0);
-    return { on, slotOf, mix, strength, hasPG: on.some(p => p.pos === 'PG'), count: on.length };
+    return { on, slotOf, mix, strength, hasPG: on.some(p => p.pos === '1'), count: on.length };
   }
 
   function sortedOn(info) {
-    const ord = { PG: 0, SG: 1, F: 2 };
-    return info.on.slice().sort((a, b) => ord[info.slotOf[a.id]] - ord[info.slotOf[b.id]]);
+    return info.on.slice().sort((a, b) => +info.slotOf[a.id] - +info.slotOf[b.id]);
   }
 
   function renderRotation() {
@@ -694,7 +711,7 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
         const isSel = selected && selected.id === p.id && selected.k === k;
         const isTarget = selected && selected.k === k && !onc && state.plan.grid[selected.id][k];
         const slot = infos[k].slotOf[p.id];
-        const offPos = onc && slot && SLOT_COST[p.pos][slot] > 0;
+        const offPos = onc && slot && slotCost(p.pos, slot) > 0;
         html += `<td class="${k === 5 ? 'p6' : ''}"><button class="cell ${isSel ? 'sel' : ''} ${isTarget ? 'target' : ''}" type="button" data-id="${p.id}" data-k="${k}"
           aria-label="${esc(p.name)} period ${k + 1}: ${onc ? 'playing ' + slot : 'bench'}">${onc ? `<span class="on ${offPos ? 'off-pos' : ''}" title="${offPos ? 'Playing out of position' : ''}">${slot}</span>` : '<span class="off"></span>'}</button></td>`;
       }
@@ -705,7 +722,7 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
     html += `</tbody><tfoot><tr><th>Mix</th>`;
     for (const info of infos) {
       html += `<td><span class="mix">${['A', 'B', 'C'].map(a => info.mix[a] ? `<i class="${a}">${info.mix[a]}${a}</i>` : '').join('')}</span>
-        <span class="str">str ${info.strength}</span>${!info.hasPG && info.count ? '<span class="warn-txt">no PG</span>' : ''}${info.count !== ON ? `<span class="warn-txt">${info.count} on</span>` : ''}</td>`;
+        <span class="str">str ${info.strength}</span>${!info.hasPG && info.count ? '<span class="warn-txt">no 1</span>' : ''}${info.count !== ON ? `<span class="warn-txt">${info.count} on</span>` : ''}</td>`;
     }
     html += `<td></td></tr></tfoot></table></div>`;
     html += `<p class="hint">${selected ? 'Now tap a dashed spot in the same period to swap those two players.' : 'To swap, tap a player on the floor, then tap a bench player in the same period. Red outline = playing out of position. Strength: A=3, B=2, C=1.'}</p>`;
@@ -805,7 +822,7 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
     el.innerHTML = html + '</div>';
   }
 
-  function render() { renderRoster(); renderRotation(); renderStars(); }
+  function render() { migratePositions(state); renderRoster(); renderRotation(); renderStars(); }
 
   // ---------- events ----------
   function touched() { if (state.sample) state.sample = false; }
@@ -863,8 +880,8 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
       sortedOn(info).forEach((p, i) => {
         const slot = info.slotOf[p.id];
         marks[p.id][k] = state.sheet.mark === 'x' ? 'X'
-          : state.sheet.mark === 'num' ? String(i + 1)
-          : ({ PG: 'P', SG: 'W', F: 'F' })[slot];
+          : state.sheet.mark === 'num' ? slot
+          : ({ 1: 'P', 2: 'W', 3: 'W', 4: 'F', 5: 'F' })[slot];
       });
     }
     return marks;
@@ -976,7 +993,7 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
     }
   });
   $('#add-player').addEventListener('click', () => {
-    const p = { id: uid(), name: '', pos: 'SG', abil: 'B', present: true };
+    const p = { id: uid(), name: '', pos: '3', abil: 'B', present: true };
     state.players.push(p); touched(); save(); render();
     const inp = document.getElementById('name-' + p.id); if (inp) inp.focus();
   });
@@ -1031,12 +1048,13 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
     const out = [];
     for (const raw of text.split(/\r?\n/)) {
       const line = raw.trim(); if (!line) continue;
-      let num = '', name = '', pos = 'SG', abil = 'B';
+      let num = '', name = '', pos = '3', abil = 'B';
       const parts = line.split(/[,\t]+/).map(s => s.trim()).filter(Boolean);
       const nameParts = [];
       for (const part of parts) {
         const up = part.toUpperCase();
         if (POS.includes(up)) pos = up;
+        else if (LEGACY_POS[up]) pos = LEGACY_POS[up][0];
         else if (ABIL.includes(up)) abil = up;
         else nameParts.push(part);
       }
@@ -1061,7 +1079,7 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
   $('#roster-text-apply').addEventListener('click', () => {
     const players = parseRoster($('#roster-text').value);
     const say = t => { $('#roster-text-status').textContent = t; };
-    if (!players.length) { say('No players found. Put one player per line, like: #12 Ava, PG, A'); return; }
+    if (!players.length) { say('No players found. Put one player per line, like: #12 Ava, 1, A'); return; }
     if (isReal(state)) { try { localStorage.setItem(BACKUP_KEY, JSON.stringify(state)); } catch (e) {} }
     state.players = players; state.plan = null; state.sample = false; selected = null; message = '';
     save(); render(); showBackup();
@@ -1401,6 +1419,26 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
     document.getElementById('tab-plays').setAttribute('aria-selected', v === 'plays');
   }
   window.addEventListener('hashchange', showView);
+
+  // The printable playbook ships next to the page as team-plays.pdf.
+  document.getElementById('plays-pdf').addEventListener('click', async () => {
+    const say = (t, err) => { const el = document.getElementById('plays-pdf-status'); el.textContent = t; el.classList.toggle('err', !!err); };
+    let downloads = null;
+    if (window.claude && typeof window.claude.use === 'function') {
+      try { downloads = await window.claude.use('downloads'); } catch (e) { downloads = null; }
+    }
+    if (!downloads) { window.open('team-plays.pdf', '_blank'); return; }
+    try {
+      const res = await fetch('team-plays.pdf');
+      if (!res.ok) throw { code: 'missing' };
+      await downloads.save({ filename: 'Team plays.pdf', data: await res.blob() });
+      say('PDF saved.');
+    } catch (e) {
+      if (e && e.code === 'declined') say('Download canceled.');
+      else if (e && e.code === 'rate_limited') say('A save prompt is already open. Finish it, then try again.', true);
+      else say('This view can\'t save files. Open the page in a browser to download it.', true);
+    }
+  });
 
   renderKey(); renderPlays(); showView();
 })();
