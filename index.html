@@ -92,7 +92,9 @@ h2 { font-family: var(--font-display); font-weight: 700; font-size: 1.35rem; tex
 .name { grid-area: name; min-width: 0; width: 100%; border: 1px solid transparent; background: transparent; border-radius: 6px; padding: 4px 6px; font-weight: 600; }
 .name:hover, .name:focus { border-color: var(--line); background: var(--surface); }
 .tools { grid-area: tools; display: flex; gap: 2px; }
-.pos { grid-area: pos; justify-self: start; }
+.pos { grid-area: pos; justify-self: start; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.spot-pin { border: 1px solid var(--line); background: var(--surface); border-radius: 7px; padding: 3px 6px; font-size: .8rem; font-weight: 600; color: var(--muted); }
+.spot-pin.set { border-color: var(--accent); color: var(--accent); }
 .abil { grid-area: abil; justify-self: end; }
 .icon-btn { border: 0; background: transparent; width: 30px; height: 30px; border-radius: 6px; color: var(--muted); display: grid; place-items: center; font-size: 15px; }
 .icon-btn:hover { background: var(--line); color: var(--ink); }
@@ -272,7 +274,7 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
         <span class="count" id="present-count"></span>
       </div>
       <p class="hint" id="sample-hint" hidden>Sample players are loaded. Rename them, set positions and grades. Changes save automatically.</p>
-      <p class="hint">Pick each player's position. The lineup gives them a spot number: <b>PG</b> plays 1, <b>SG</b> plays 2 or 3, <b>F</b> plays 4 or 5. Grades: A, B, C.</p>
+      <p class="hint">Pick each player's position. The lineup gives them a spot number: <b>PG</b> plays 1, <b>SG</b> plays 2 or 3, <b>F</b> plays 4 or 5. To keep someone at one spot, set <b>Always</b> next to their position. Grades: A, B, C.</p>
       <p class="save-status" id="save-status" aria-live="polite"></p>
       <div class="notice" id="backup-box" hidden>
         <span id="backup-text"></span>
@@ -646,8 +648,14 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
           <button class="icon-btn" data-act="down" type="button" aria-label="Move down" ${i === state.players.length - 1 ? 'disabled' : ''}>▼</button>
           <button class="icon-btn" data-act="del" type="button" aria-label="Remove player">✕</button>
         </div>
-        <div class="seg pos" role="group" aria-label="Position">
-          ${POS.map(v => `<button type="button" data-field="pos" data-v="${v}" aria-pressed="${p.pos === v}" title="${POS_NAME[v]}">${v}</button>`).join('')}
+        <div class="pos">
+          <div class="seg" role="group" aria-label="Position">
+            ${POS.map(v => `<button type="button" data-field="pos" data-v="${v}" aria-pressed="${p.pos === v}" title="${POS_NAME[v]}">${v}</button>`).join('')}
+          </div>
+          <select class="spot-pin ${p.spot ? 'set' : ''}" id="spot-${p.id}" aria-label="Spot for ${esc(p.name || 'player')}">
+            <option value="">Any spot</option>
+            ${SLOTS.map(v => `<option value="${v}" ${p.spot === v ? 'selected' : ''}>Always ${v}</option>`).join('')}
+          </select>
         </div>
         <div class="seg abil abil-seg" role="group" aria-label="Grade">
           ${ABIL.map(v => `<button type="button" data-field="abil" data-v="${v}" aria-pressed="${p.abil === v}">${v}</button>`).join('')}
@@ -664,7 +672,7 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
   const slotCache = { key: '', val: null };
   function lineupSlots() {
     const rows = state.plan.ids.map(byId).filter(Boolean).sort((a, b) => rosterIndex(a.id) - rosterIndex(b.id));
-    const key = JSON.stringify(rows.map(p => [p.id, p.pos, state.plan.grid[p.id]]));
+    const key = JSON.stringify(rows.map(p => [p.id, p.pos, p.spot || '', state.plan.grid[p.id]]));
     if (slotCache.key === key) return slotCache.val;
     const per = [...Array(PERIODS).keys()].map(k => rows.filter(p => state.plan.grid[p.id][k]));
     const choice = per.map(() => null); // choice[k][i] = slot for per[k][i]
@@ -673,6 +681,7 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
       per[k].forEach((p, i) => {
         const slot = SLOTS[perm[i]];
         c += slotCost(p.pos, slot) * 10;
+        if (p.spot && p.spot !== slot) c += 1000; // coach locked this player to a spot
         const used = others[p.id];
         if (used && used.size && !used.has(slot)) c += used.size === 1 ? 3 : 30;
       });
@@ -744,7 +753,7 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
     for (let k = 0; k < PERIODS; k++) html += `<th class="${k === 5 ? 'p6' : ''}" scope="col">P${k + 1}${k === 5 ? '<small>Closing</small>' : ''}</th>`;
     html += `<th scope="col">Total</th></tr></thead><tbody>`;
     for (const p of rows) {
-      html += `<tr><th class="who" scope="row">${esc(p.name || 'Player')}<span class="meta"><span class="tag">${p.pos}</span><span class="tag ${p.abil}">${p.abil}</span></span></th>`;
+      html += `<tr><th class="who" scope="row">${esc(p.name || 'Player')}<span class="meta"><span class="tag">${p.pos}${p.spot ? ' · ' + p.spot : ''}</span><span class="tag ${p.abil}">${p.abil}</span></span></th>`;
       for (let k = 0; k < PERIODS; k++) {
         const onc = state.plan.grid[p.id][k];
         const isSel = selected && selected.id === p.id && selected.k === k;
@@ -880,6 +889,11 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
     touched(); save(); render();
   });
   $('#roster').addEventListener('change', e => {
+    if (e.target.classList.contains('spot-pin')) {
+      const pl = byId(e.target.closest('.prow').dataset.id);
+      if (e.target.value) pl.spot = e.target.value; else delete pl.spot;
+      touched(); save(); render(); return;
+    }
     if (!e.target.classList.contains('here')) return;
     const p = byId(e.target.closest('.prow').dataset.id);
     p.present = e.target.checked; touched(); save(); render();
@@ -1083,17 +1097,19 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
   });
 
   const rosterToText = () => state.players.map(p =>
-    `${p.num ? '#' + p.num + ' ' : ''}${p.name || 'Player'}, ${p.pos}, ${p.abil}`).join('\n');
+    `${p.num ? '#' + p.num + ' ' : ''}${p.name || 'Player'}, ${p.pos}, ${p.abil}${p.spot ? ', spot ' + p.spot : ''}`).join('\n');
   function parseRoster(text) {
     const out = [];
     for (const raw of text.split(/\r?\n/)) {
       const line = raw.trim(); if (!line) continue;
-      let num = '', name = '', pos = 'SG', abil = 'B';
+      let num = '', name = '', pos = 'SG', abil = 'B', spot = '';
       const parts = line.split(/[,\t]+/).map(s => s.trim()).filter(Boolean);
       const nameParts = [];
       for (const part of parts) {
         const up = part.toUpperCase();
-        if (POS.includes(up)) pos = up;
+        const sm = /^SPOT\s*([1-5])$/.exec(up);
+        if (sm) spot = sm[1];
+        else if (POS.includes(up)) pos = up;
         else if (NUM_TO_TYPE[up]) pos = NUM_TO_TYPE[up];
         else if (ABIL.includes(up)) abil = up;
         else nameParts.push(part);
@@ -1101,7 +1117,7 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
       name = nameParts.join(' ');
       const m = /^#?(\d{1,3})\s+(.*)$/.exec(name) || /^(.*?)\s+#(\d{1,3})$/.exec(name);
       if (m) { if (/^\d/.test(m[1])) { num = m[1]; name = m[2]; } else { name = m[1]; num = m[2]; } }
-      if (name) out.push({ id: uid(), name, num, pos, abil, present: true });
+      if (name) out.push({ id: uid(), name, num, pos, abil, present: true, ...(spot ? { spot } : {}) });
     }
     return out;
   }
