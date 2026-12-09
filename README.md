@@ -6,7 +6,7 @@ Open `index.html` in any browser (no install, no server). Opened as a file, your
 
 ## How it works
 
-- **Roster**: each player has a position number 1–5 (1 = point guard, 2–3 = wings, 4–5 = forwards; older PG/SG/F rosters convert automatically) and a grade (A, B, C). Toggle who's at the game. List order breaks ties within a grade, so order it like a depth chart.
+- **Roster**: each player has a position type: PG, SG or F. In the lineups each player gets a spot number: PG plays 1, SG plays 2 or 3, F plays 4 or 5. Spot numbers are chosen for the whole game so each player stays on 1, at most 2, spots and a grade (A, B, C). Toggle who's at the game. List order breaks ties within a grade, so order it like a depth chart.
 - **Equal time**: 30 player-periods are split as evenly as possible across everyone present. If it doesn't divide evenly (e.g. 8 players → six play 4, two play 3), extra periods go to the best players or at random (your choice).
 - **Period 6**: the strongest five by grade, fit to one player at each spot, 1 through 5.
 - **Periods 1–5**: an optimizer balances total strength across periods (A=3, B=2, C=1), keeps each lineup close to one player at each spot 1–5, avoids putting 3+ C players out together, and avoids long bench stretches.

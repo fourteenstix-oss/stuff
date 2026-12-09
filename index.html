@@ -153,6 +153,8 @@ td.p6 .cell .on { background: var(--close); color: var(--surface); }
 .cell.target .off { width: 26px; height: 26px; border-radius: 6px; background: transparent; border: 2px dashed var(--accent); }
 td.tot { font-weight: 700; padding: 0 10px; }
 td.tot.bad { color: var(--warn); }
+td.tot .spots { display: block; font-size: .68rem; font-weight: 600; color: var(--muted); white-space: nowrap; }
+td.tot.multi .spots { color: var(--warn); }
 .grid tfoot td, .grid tfoot th { background: var(--surface-2); font-size: .78rem; padding: 6px 4px; border-bottom: 0; border-top: 1px solid var(--line); }
 .grid tfoot th { text-align: left; padding-left: 10px; color: var(--muted); font-weight: 600; }
 .mix { display: inline-flex; gap: 2px; }
@@ -270,7 +272,7 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
         <span class="count" id="present-count"></span>
       </div>
       <p class="hint" id="sample-hint" hidden>Sample players are loaded. Rename them, set positions and grades. Changes save automatically.</p>
-      <p class="hint">Positions: <b>1</b> point guard · <b>2</b> and <b>3</b> wings · <b>4</b> and <b>5</b> forwards. Grades: A, B, C.</p>
+      <p class="hint">Pick each player's position. The lineup gives them a spot number: <b>PG</b> plays 1, <b>SG</b> plays 2 or 3, <b>F</b> plays 4 or 5. Grades: A, B, C.</p>
       <p class="save-status" id="save-status" aria-live="polite"></p>
       <div class="notice" id="backup-box" hidden>
         <span id="backup-text"></span>
@@ -286,7 +288,7 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
       </div>
       <details class="roster-text" id="roster-text-box">
         <summary>Roster as text (copy or paste)</summary>
-        <p class="hint">One player per line: number, name, position, grade. Example: <code>#12 Ava, 1, A</code>. Copy it to your notes as a backup, or paste a list to replace the roster.</p>
+        <p class="hint">One player per line: number, name, position, grade. Example: <code>#12 Ava, PG, A</code>. Copy it to your notes as a backup, or paste a list to replace the roster.</p>
         <textarea id="roster-text" aria-label="Roster as text" spellcheck="false"></textarea>
         <div class="btn-row">
           <button class="btn small" id="roster-text-copy" type="button">Copy</button>
@@ -378,16 +380,18 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
 <script>
 (() => {
   const PERIODS = 6, ON = 5;
-  // Positions are numbered 1-5 (1 = point guard, 2-3 = wings, 4-5 = forwards), matching the plays.
-  const POS = ['1', '2', '3', '4', '5'];
-  const POS_ORDER = { 1: 0, 2: 1, 3: 2, 4: 3, 5: 4 };
-  const POS_NAME = { 1: 'Point guard', 2: 'Wing', 3: 'Wing', 4: 'Forward', 5: 'Forward' };
-  const LEGACY_POS = { PG: ['1'], SG: ['2', '3'], F: ['4', '5'] };
+  // The coach picks a position type; the lineup assigns each player a spot number:
+  // PG plays 1, SG plays 2 or 3, F plays 4 or 5.
+  const POS = ['PG', 'SG', 'F'];
+  const POS_ORDER = { PG: 0, SG: 1, F: 2 };
+  const POS_NAME = { PG: 'Point guard: plays spot 1', SG: 'Shooting guard: plays spot 2 or 3', F: 'Forward: plays spot 4 or 5' };
+  const NUM_TO_TYPE = { 1: 'PG', 2: 'SG', 3: 'SG', 4: 'F', 5: 'F' };
   const ABIL = ['A', 'B', 'C'];
   const AVAL = { A: 3, B: 2, C: 1 };
   const SLOTS = ['1', '2', '3', '4', '5'];
-  // Cost of playing a player of position X in slot Y: one step away costs 1, the 1 playing the 5 costs 4.
-  const slotCost = (pos, slot) => Math.abs(+pos - +slot);
+  // Cost of playing a position type in a spot. 0 = their own spots; higher = further out of position.
+  const SLOT_COST = { PG: { 1: 0, 2: 1, 3: 2, 4: 4, 5: 4 }, SG: { 1: 1, 2: 0, 3: 0, 4: 1, 5: 2 }, F: { 1: 4, 2: 2, 3: 1, 4: 0, 5: 0 } };
+  const slotCost = (type, slot) => (SLOT_COST[type] || SLOT_COST.SG)[slot];
   const KEY = 'hoops-rotation-v1';
 
   // ---------- permutations / slot fitting ----------
@@ -413,14 +417,12 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
     if (!fitMemo.has(k)) fitMemo.set(k, positions.length === 5 ? bestSlots(positions).cost : 99);
     return fitMemo.get(k);
   }
-  // Older saved rosters used PG / SG / F. Convert them to 1-5 (wings and forwards alternate 2/3 and 4/5).
+  // A short-lived version stored spot numbers (1-5) as positions. Turn them back into types.
   function migratePositions(st) {
     if (!st || !Array.isArray(st.players)) return;
-    const seen = { PG: 0, SG: 0, F: 0 };
     st.players.forEach(p => {
-      if (LEGACY_POS[p.pos]) { const opts = LEGACY_POS[p.pos]; p.pos = opts[seen[p.pos]++ % opts.length]; }
-      else if (!POS.includes(String(p.pos))) p.pos = '3';
-      else p.pos = String(p.pos);
+      if (NUM_TO_TYPE[p.pos]) p.pos = NUM_TO_TYPE[p.pos];
+      else if (!POS.includes(p.pos)) p.pos = 'SG';
     });
     if (st.sheet && st.sheet.v !== 2) {
       st.sheet.mark = 'x'; st.sheet.v = 2;
@@ -431,8 +433,8 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
   // ---------- state ----------
   const uid = () => Math.random().toString(36).slice(2, 9);
   const SAMPLE = [
-    ['Maya', '1', 'A'], ['Jordan', '1', 'B'], ['Eli', '2', 'A'], ['Sofia', '2', 'B'], ['Theo', '3', 'B'],
-    ['Nora', '3', 'C'], ['Isaac', '4', 'A'], ['Ruby', '4', 'B'], ['Owen', '5', 'C'], ['Lena', '5', 'C'],
+    ['Maya', 'PG', 'A'], ['Jordan', 'PG', 'B'], ['Eli', 'SG', 'A'], ['Sofia', 'SG', 'B'], ['Theo', 'SG', 'B'],
+    ['Nora', 'SG', 'C'], ['Isaac', 'F', 'A'], ['Ruby', 'F', 'B'], ['Owen', 'F', 'C'], ['Lena', 'F', 'C'],
   ];
   function sampleState() {
     return {
@@ -657,13 +659,50 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
     document.querySelectorAll('#extra-mode button').forEach(b => b.setAttribute('aria-pressed', b.dataset.v === state.extraMode));
   }
 
+  // Assign spot numbers for the whole game at once: each period gets the best positional fit,
+  // while keeping every player on as few different spots as possible (ideally 1, at most 2).
+  const slotCache = { key: '', val: null };
+  function lineupSlots() {
+    const rows = state.plan.ids.map(byId).filter(Boolean).sort((a, b) => rosterIndex(a.id) - rosterIndex(b.id));
+    const key = JSON.stringify(rows.map(p => [p.id, p.pos, state.plan.grid[p.id]]));
+    if (slotCache.key === key) return slotCache.val;
+    const per = [...Array(PERIODS).keys()].map(k => rows.filter(p => state.plan.grid[p.id][k]));
+    const choice = per.map(() => null); // choice[k][i] = slot for per[k][i]
+    const costOf = (k, perm, others) => {
+      let c = 0;
+      per[k].forEach((p, i) => {
+        const slot = SLOTS[perm[i]];
+        c += slotCost(p.pos, slot) * 10;
+        const used = others[p.id];
+        if (used && used.size && !used.has(slot)) c += used.size === 1 ? 3 : 30;
+      });
+      return c;
+    };
+    for (let pass = 0; pass < 6; pass++) {
+      let changed = false;
+      for (let k = 0; k < PERIODS; k++) {
+        const others = {};
+        for (let j = 0; j < PERIODS; j++) if (j !== k && choice[j]) per[j].forEach((p, i) => {
+          (others[p.id] = others[p.id] || new Set()).add(choice[j][i]);
+        });
+        let best = null, bc = Infinity;
+        for (const perm of PERMS) { const c = costOf(k, perm, pass === 0 ? {} : others); if (c < bc) { bc = c; best = perm; } }
+        const next = per[k].map((_, i) => SLOTS[best[i]]);
+        if (!choice[k] || next.join() !== choice[k].join()) { choice[k] = next; changed = true; }
+      }
+      if (!changed && pass > 0) break;
+    }
+    const val = per.map((on, k) => { const m = {}; on.forEach((p, i) => { m[p.id] = choice[k][i]; }); return m; });
+    slotCache.key = key; slotCache.val = val;
+    return val;
+  }
+
   function periodInfo(k, rows) {
     const on = rows.filter(p => state.plan.grid[p.id][k]);
-    const { slots } = bestSlots(on.map(p => p.pos));
-    const slotOf = {}; on.forEach((p, i) => { slotOf[p.id] = slots[i]; });
+    const slotOf = lineupSlots()[k];
     const mix = { A: 0, B: 0, C: 0 }; on.forEach(p => mix[p.abil]++);
     const strength = on.reduce((a, p) => a + AVAL[p.abil], 0);
-    return { on, slotOf, mix, strength, hasPG: on.some(p => p.pos === '1'), count: on.length };
+    return { on, slotOf, mix, strength, hasPG: on.some(p => p.pos === 'PG'), count: on.length };
   }
 
   function sortedOn(info) {
@@ -717,12 +756,13 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
       }
       const tgt = state.plan.targets && state.plan.targets[p.id];
       const off = tgt != null && totals[p.id] !== tgt && maxT - minT > 1;
-      html += `<td class="tot ${off ? 'bad' : ''}">${totals[p.id]}</td></tr>`;
+      const spots = [...new Set(infos.map(inf => inf.slotOf[p.id]).filter(Boolean))].sort();
+      html += `<td class="tot ${off ? 'bad' : ''}">${totals[p.id]}<small class="spots" title="Spots this player plays">${spots.length ? 'at ' + spots.join(', ') : ''}</small></td></tr>`;
     }
     html += `</tbody><tfoot><tr><th>Mix</th>`;
     for (const info of infos) {
       html += `<td><span class="mix">${['A', 'B', 'C'].map(a => info.mix[a] ? `<i class="${a}">${info.mix[a]}${a}</i>` : '').join('')}</span>
-        <span class="str">str ${info.strength}</span>${!info.hasPG && info.count ? '<span class="warn-txt">no 1</span>' : ''}${info.count !== ON ? `<span class="warn-txt">${info.count} on</span>` : ''}</td>`;
+        <span class="str">str ${info.strength}</span>${!info.hasPG && info.count ? '<span class="warn-txt">no PG</span>' : ''}${info.count !== ON ? `<span class="warn-txt">${info.count} on</span>` : ''}</td>`;
     }
     html += `<td></td></tr></tfoot></table></div>`;
     html += `<p class="hint">${selected ? 'Now tap a dashed spot in the same period to swap those two players.' : 'To swap, tap a player on the floor, then tap a bench player in the same period. Red outline = playing out of position. Strength: A=3, B=2, C=1.'}</p>`;
@@ -993,7 +1033,7 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
     }
   });
   $('#add-player').addEventListener('click', () => {
-    const p = { id: uid(), name: '', pos: '3', abil: 'B', present: true };
+    const p = { id: uid(), name: '', pos: 'SG', abil: 'B', present: true };
     state.players.push(p); touched(); save(); render();
     const inp = document.getElementById('name-' + p.id); if (inp) inp.focus();
   });
@@ -1048,13 +1088,13 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
     const out = [];
     for (const raw of text.split(/\r?\n/)) {
       const line = raw.trim(); if (!line) continue;
-      let num = '', name = '', pos = '3', abil = 'B';
+      let num = '', name = '', pos = 'SG', abil = 'B';
       const parts = line.split(/[,\t]+/).map(s => s.trim()).filter(Boolean);
       const nameParts = [];
       for (const part of parts) {
         const up = part.toUpperCase();
         if (POS.includes(up)) pos = up;
-        else if (LEGACY_POS[up]) pos = LEGACY_POS[up][0];
+        else if (NUM_TO_TYPE[up]) pos = NUM_TO_TYPE[up];
         else if (ABIL.includes(up)) abil = up;
         else nameParts.push(part);
       }
@@ -1079,7 +1119,7 @@ table.tally { border-collapse: collapse; width: 100%; min-width: 460px; font-var
   $('#roster-text-apply').addEventListener('click', () => {
     const players = parseRoster($('#roster-text').value);
     const say = t => { $('#roster-text-status').textContent = t; };
-    if (!players.length) { say('No players found. Put one player per line, like: #12 Ava, 1, A'); return; }
+    if (!players.length) { say('No players found. Put one player per line, like: #12 Ava, PG, A'); return; }
     if (isReal(state)) { try { localStorage.setItem(BACKUP_KEY, JSON.stringify(state)); } catch (e) {} }
     state.players = players; state.plan = null; state.sample = false; selected = null; message = '';
     save(); render(); showBackup();
