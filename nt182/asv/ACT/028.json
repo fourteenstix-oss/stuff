@@ -1,0 +1,257 @@
+{
+"book": "ACT",
+"name": "Acts",
+"chapter": 28,
+"verses": 31,
+"omitted": {
+"29": "Some ancient authorities insert v. 29: And when he had said these words, the Jews departed, having much disputing among themselves."
+},
+"segments": [
+{
+"v": 1,
+"k": "p",
+"brk": true,
+"t": "And when we were escaped, then we knew that the island was called Melita."
+},
+{
+"v": 2,
+"k": "p",
+"brk": false,
+"t": "And the barbarians showed us no common kindness: for they kindled a fire, and received us all, because of the present rain, and because of the cold."
+},
+{
+"v": 3,
+"k": "p",
+"brk": false,
+"t": "But when Paul had gathered a bundle of sticks and laid them on the fire, a viper came out by reason of the heat, and fastened on his hand."
+},
+{
+"v": 4,
+"k": "p",
+"brk": false,
+"t": "And when the barbarians saw the venomous creature hanging from his hand, they said one to another, No doubt this man is a murderer, whom, though he hath escaped from the sea, yet Justice hath not suffered to live."
+},
+{
+"v": 5,
+"k": "p",
+"brk": false,
+"t": "Howbeit he shook off the creature into the fire, and took no harm."
+},
+{
+"v": 6,
+"k": "p",
+"brk": false,
+"t": "But they expected that he would have swollen, or fallen down dead suddenly: but when they were long in expectation and beheld nothing amiss come to him, they changed their minds, and said that he was a god."
+},
+{
+"v": 7,
+"k": "p",
+"brk": true,
+"t": "Now in the neighborhood of that place were lands belonging to the chief man of the island, named Publius; who received us, and entertained us three days courteously."
+},
+{
+"v": 8,
+"k": "p",
+"brk": false,
+"t": "And it was so, that the father of Publius lay sick of fever and dysentery: unto whom Paul entered in, and prayed, and laying his hands on him healed him."
+},
+{
+"v": 9,
+"k": "p",
+"brk": false,
+"t": "And when this was done, the rest also that had diseases in the island came, and were cured:"
+},
+{
+"v": 10,
+"k": "p",
+"brk": false,
+"t": "who also honored us with many honors; and when we sailed, they put on board such things as we needed."
+},
+{
+"v": 11,
+"k": "p",
+"brk": true,
+"t": "And after three months we set sail in a ship of Alexandria which had wintered in the island, whose sign was The Twin Brothers."
+},
+{
+"v": 12,
+"k": "p",
+"brk": false,
+"t": "And touching at Syracuse, we tarried there three days."
+},
+{
+"v": 13,
+"k": "p",
+"brk": false,
+"t": "And from thence we made a circuit, and arrived at Rhegium: and after one day a south wind sprang up, and on the second day we came to Puteoli;"
+},
+{
+"v": 14,
+"k": "p",
+"brk": false,
+"t": "where we found brethren, and were entreated to tarry with them seven days: and so we came to Rome."
+},
+{
+"v": 15,
+"k": "p",
+"brk": false,
+"t": "And from thence the brethren, when they heard of us, came to meet us as far as The Market of Appius and The Three Taverns; whom when Paul saw, he thanked God, and took courage."
+},
+{
+"v": 16,
+"k": "p",
+"brk": true,
+"t": "And when we entered into Rome, Paul was suffered to abide by himself with the soldier that guarded him."
+},
+{
+"v": 17,
+"k": "p",
+"brk": true,
+"t": "And it came to pass, that after three days he called together those that were the chief of the Jews: and when they were come together, he said unto them, I, brethren, though I had done nothing against the people, or the customs of our fathers, yet was delivered prisoner from Jerusalem into the hands of the Romans:"
+},
+{
+"v": 18,
+"k": "p",
+"brk": false,
+"t": "who, when they had examined me, desired to set me at liberty, because there was no cause of death in me."
+},
+{
+"v": 19,
+"k": "p",
+"brk": false,
+"t": "But when the Jews spake against it, I was constrained to appeal unto Cæsar; not that I had aught whereof to accuse my nation."
+},
+{
+"v": 20,
+"k": "p",
+"brk": false,
+"t": "For this cause therefore did I entreat you to see and to speak with me: for because of the hope of Israel I am bound with this chain."
+},
+{
+"v": 21,
+"k": "p",
+"brk": false,
+"t": "And they said unto him, We neither received letters from Judæa concerning thee, nor did any of the brethren come hither and report or speak any harm of thee."
+},
+{
+"v": 22,
+"k": "p",
+"brk": false,
+"t": "But we desire to hear of thee what thou thinkest: for as concerning this sect, it is known to us that everywhere it is spoken against."
+},
+{
+"v": 23,
+"k": "p",
+"brk": true,
+"t": "And when they had appointed him a day, they came to him into his lodging in great number; to whom he expounded the matter, testifying the kingdom of God, and persuading them concerning Jesus, both from the law of Moses and from the prophets, from morning till evening."
+},
+{
+"v": 24,
+"k": "p",
+"brk": false,
+"t": "And some believed the things which were spoken, and some disbelieved."
+},
+{
+"v": 25,
+"k": "p",
+"brk": false,
+"t": "And when they agreed not among themselves, they departed after that Paul had spoken one word, Well spake the Holy Spirit through Isaiah the prophet unto your fathers,"
+},
+{
+"v": 26,
+"k": "p",
+"brk": false,
+"t": "saying,"
+},
+{
+"v": 26,
+"k": "q",
+"brk": true,
+"t": "Go thou unto this people, and say,"
+},
+{
+"v": 26,
+"k": "q",
+"brk": true,
+"t": "By hearing ye shall hear, and shall in no wise understand;"
+},
+{
+"v": 26,
+"k": "q",
+"brk": true,
+"t": "And seeing ye shall see, and shall in no wise perceive:"
+},
+{
+"v": 27,
+"k": "q",
+"brk": true,
+"t": "For this people’s heart is waxed gross,"
+},
+{
+"v": 27,
+"k": "q",
+"brk": true,
+"t": "And their ears are dull of hearing,"
+},
+{
+"v": 27,
+"k": "q",
+"brk": true,
+"t": "And their eyes they have closed;"
+},
+{
+"v": 27,
+"k": "q",
+"brk": true,
+"t": "Lest haply they should perceive with their eyes,"
+},
+{
+"v": 27,
+"k": "q",
+"brk": true,
+"t": "And hear with their ears,"
+},
+{
+"v": 27,
+"k": "q",
+"brk": true,
+"t": "And understand with their heart,"
+},
+{
+"v": 27,
+"k": "q",
+"brk": true,
+"t": "And should turn again,"
+},
+{
+"v": 27,
+"k": "q",
+"brk": true,
+"t": "And I should heal them."
+},
+{
+"v": 28,
+"k": "p",
+"brk": true,
+"t": "Be it known therefore unto you, that this salvation of God is sent unto the Gentiles: they will also hear."
+},
+{
+"v": 29,
+"k": "p",
+"brk": false,
+"t": ""
+},
+{
+"v": 30,
+"k": "p",
+"brk": true,
+"t": "And he abode two whole years in his own hired dwelling, and received all that went in unto him,"
+},
+{
+"v": 31,
+"k": "p",
+"brk": false,
+"t": "preaching the kingdom of God, and teaching the things concerning the Lord Jesus Christ with all boldness, none forbidding him."
+}
+]
+}

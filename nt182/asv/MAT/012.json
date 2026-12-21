@@ -1,0 +1,345 @@
+{
+"book": "MAT",
+"name": "Matthew",
+"chapter": 12,
+"verses": 50,
+"omitted": {},
+"segments": [
+{
+"v": 1,
+"k": "p",
+"brk": true,
+"t": "At that season Jesus went on the sabbath day through the grainfields; and his disciples were hungry and began to pluck ears and to eat."
+},
+{
+"v": 2,
+"k": "p",
+"brk": false,
+"t": "But the Pharisees, when they saw it, said unto him, Behold, thy disciples do that which it is not lawful to do upon the sabbath."
+},
+{
+"v": 3,
+"k": "p",
+"brk": false,
+"t": "But he said unto them, Have ye not read what David did, when he was hungry, and they that were with him;"
+},
+{
+"v": 4,
+"k": "p",
+"brk": false,
+"t": "how he entered into the house of God, and ate the showbread, which it was not lawful for him to eat, neither for them that were with him, but only for the priests?"
+},
+{
+"v": 5,
+"k": "p",
+"brk": false,
+"t": "Or have ye not read in the law, that on the sabbath day the priests in the temple profane the sabbath, and are guiltless?"
+},
+{
+"v": 6,
+"k": "p",
+"brk": false,
+"t": "But I say unto you, that one greater than the temple is here."
+},
+{
+"v": 7,
+"k": "p",
+"brk": false,
+"t": "But if ye had known what this meaneth, I desire mercy, and not sacrifice, ye would not have condemned the guiltless."
+},
+{
+"v": 8,
+"k": "p",
+"brk": false,
+"t": "For the Son of man is lord of the sabbath."
+},
+{
+"v": 9,
+"k": "p",
+"brk": true,
+"t": "And he departed thence, and went into their synagogue:"
+},
+{
+"v": 10,
+"k": "p",
+"brk": false,
+"t": "and behold, a man having a withered hand. And they asked him, saying, Is it lawful to heal on the sabbath day? that they might accuse him."
+},
+{
+"v": 11,
+"k": "p",
+"brk": false,
+"t": "And he said unto them, What man shall there be of you, that shall have one sheep, and if this fall into a pit on the sabbath day, will he not lay hold on it, and lift it out?"
+},
+{
+"v": 12,
+"k": "p",
+"brk": false,
+"t": "How much then is a man of more value than a sheep! Wherefore it is lawful to do good on the sabbath day."
+},
+{
+"v": 13,
+"k": "p",
+"brk": false,
+"t": "Then saith he to the man, Stretch forth thy hand. And he stretched it forth; and it was restored whole, as the other."
+},
+{
+"v": 14,
+"k": "p",
+"brk": false,
+"t": "But the Pharisees went out, and took counsel against him, how they might destroy him."
+},
+{
+"v": 15,
+"k": "p",
+"brk": true,
+"t": "And Jesus perceiving it withdrew from thence: and many followed him; and he healed them all,"
+},
+{
+"v": 16,
+"k": "p",
+"brk": false,
+"t": "and charged them that they should not make him known:"
+},
+{
+"v": 17,
+"k": "p",
+"brk": false,
+"t": "that it might be fulfilled which was spoken through Isaiah the prophet, saying,"
+},
+{
+"v": 18,
+"k": "q",
+"brk": true,
+"t": "Behold, my servant whom I have chosen;"
+},
+{
+"v": 18,
+"k": "q",
+"brk": true,
+"t": "My beloved in whom my soul is well pleased:"
+},
+{
+"v": 18,
+"k": "q",
+"brk": true,
+"t": "I will put my Spirit upon him,"
+},
+{
+"v": 18,
+"k": "q",
+"brk": true,
+"t": "And he shall declare judgment to the Gentiles."
+},
+{
+"v": 19,
+"k": "q",
+"brk": true,
+"t": "He shall not strive, nor cry aloud;"
+},
+{
+"v": 19,
+"k": "q",
+"brk": true,
+"t": "Neither shall any one hear his voice in the streets."
+},
+{
+"v": 20,
+"k": "q",
+"brk": true,
+"t": "A bruised reed shall he not break,"
+},
+{
+"v": 20,
+"k": "q",
+"brk": true,
+"t": "And smoking flax shall he not quench,"
+},
+{
+"v": 20,
+"k": "q",
+"brk": true,
+"t": "Till he send forth judgment unto victory."
+},
+{
+"v": 21,
+"k": "q",
+"brk": true,
+"t": "And in his name shall the Gentiles hope."
+},
+{
+"v": 22,
+"k": "p",
+"brk": true,
+"t": "Then was brought unto him one possessed with a demon, blind and dumb: and he healed him, insomuch that the dumb man spake and saw."
+},
+{
+"v": 23,
+"k": "p",
+"brk": false,
+"t": "And all the multitudes were amazed, and said, Can this be the son of David?"
+},
+{
+"v": 24,
+"k": "p",
+"brk": false,
+"t": "But when the Pharisees heard it, they said, This man doth not cast out demons, but by Beelzebub the prince of the demons."
+},
+{
+"v": 25,
+"k": "p",
+"brk": false,
+"t": "And knowing their thoughts he said unto them, Every kingdom divided against itself is brought to desolation; and every city or house divided against itself shall not stand:"
+},
+{
+"v": 26,
+"k": "p",
+"brk": false,
+"t": "and if Satan casteth out Satan, he is divided against himself; how then shall his kingdom stand?"
+},
+{
+"v": 27,
+"k": "p",
+"brk": false,
+"t": "And if I by Beelzebub cast out demons, by whom do your sons cast them out? therefore shall they be your judges."
+},
+{
+"v": 28,
+"k": "p",
+"brk": false,
+"t": "But if I by the Spirit of God cast out demons, then is the kingdom of God come upon you."
+},
+{
+"v": 29,
+"k": "p",
+"brk": false,
+"t": "Or how can one enter into the house of the strong man, and spoil his goods, except he first bind the strong man? and then he will spoil his house."
+},
+{
+"v": 30,
+"k": "p",
+"brk": false,
+"t": "He that is not with me is against me; and he that gathereth not with me scattereth."
+},
+{
+"v": 31,
+"k": "p",
+"brk": false,
+"t": "Therefore I say unto you, Every sin and blasphemy shall be forgiven unto men; but the blasphemy against the Spirit shall not be forgiven."
+},
+{
+"v": 32,
+"k": "p",
+"brk": false,
+"t": "And whosoever shall speak a word against the Son of man, it shall be forgiven him; but whosoever shall speak against the Holy Spirit, it shall not be forgiven him, neither in this world, nor in that which is to come."
+},
+{
+"v": 33,
+"k": "p",
+"brk": false,
+"t": "Either make the tree good, and its fruit good; or make the tree corrupt, and its fruit corrupt: for the tree is known by its fruit."
+},
+{
+"v": 34,
+"k": "p",
+"brk": false,
+"t": "Ye offspring of vipers, how can ye, being evil, speak good things? for out of the abundance of the heart the mouth speaketh."
+},
+{
+"v": 35,
+"k": "p",
+"brk": false,
+"t": "The good man out of his good treasure bringeth forth good things: and the evil man out of his evil treasure bringeth forth evil things."
+},
+{
+"v": 36,
+"k": "p",
+"brk": false,
+"t": "And I say unto you, that every idle word that men shall speak, they shall give account thereof in the day of judgment."
+},
+{
+"v": 37,
+"k": "p",
+"brk": false,
+"t": "For by thy words thou shalt be justified, and by thy words thou shalt be condemned."
+},
+{
+"v": 38,
+"k": "p",
+"brk": true,
+"t": "Then certain of the scribes and Pharisees answered him, saying, Teacher, we would see a sign from thee."
+},
+{
+"v": 39,
+"k": "p",
+"brk": false,
+"t": "But he answered and said unto them, An evil and adulterous generation seeketh after a sign; and there shall no sign be given to it but the sign of Jonah the prophet:"
+},
+{
+"v": 40,
+"k": "p",
+"brk": false,
+"t": "for as Jonah was three days and three nights in the belly of the whale; so shall the Son of man be three days and three nights in the heart of the earth."
+},
+{
+"v": 41,
+"k": "p",
+"brk": false,
+"t": "The men of Nineveh shall stand up in the judgment with this generation, and shall condemn it: for they repented at the preaching of Jonah; and behold, a greater than Jonah is here."
+},
+{
+"v": 42,
+"k": "p",
+"brk": false,
+"t": "The queen of the south shall rise up in the judgment with this generation, and shall condemn it: for she came from the ends of the earth to hear the wisdom of Solomon; and behold, a greater than Solomon is here."
+},
+{
+"v": 43,
+"k": "p",
+"brk": false,
+"t": "But the unclean spirit, when he is gone out of the man, passeth through waterless places, seeking rest, and findeth it not."
+},
+{
+"v": 44,
+"k": "p",
+"brk": false,
+"t": "Then he saith, I will return into my house whence I came out; and when he is come, he findeth it empty, swept, and garnished."
+},
+{
+"v": 45,
+"k": "p",
+"brk": false,
+"t": "Then goeth he, and taketh with himself seven other spirits more evil than himself, and they enter in and dwell there: and the last state of that man becometh worse than the first. Even so shall it be also unto this evil generation."
+},
+{
+"v": 46,
+"k": "p",
+"brk": true,
+"t": "While he was yet speaking to the multitudes, behold, his mother and his brethren stood without, seeking to speak to him."
+},
+{
+"v": 47,
+"k": "p",
+"brk": false,
+"t": "And one said unto him, Behold, thy mother and thy brethren stand without, seeking to speak to thee."
+},
+{
+"v": 48,
+"k": "p",
+"brk": false,
+"t": "But he answered and said unto him that told him, Who is my mother? and who are my brethren?"
+},
+{
+"v": 49,
+"k": "p",
+"brk": false,
+"t": "And he stretched forth his hand towards his disciples, and said, Behold, my mother and my brethren!"
+},
+{
+"v": 50,
+"k": "p",
+"brk": false,
+"t": "For whosoever shall do the will of my Father who is in heaven, he is my brother, and sister, and mother."
+}
+]
+}

@@ -1,0 +1,387 @@
+{
+"book": "ACT",
+"name": "Acts",
+"chapter": 2,
+"verses": 47,
+"omitted": {},
+"segments": [
+{
+"v": 1,
+"k": "p",
+"brk": true,
+"t": "And when the day of Pentecost was now come, they were all together in one place."
+},
+{
+"v": 2,
+"k": "p",
+"brk": false,
+"t": "And suddenly there came from heaven a sound as of the rushing of a mighty wind, and it filled all the house where they were sitting."
+},
+{
+"v": 3,
+"k": "p",
+"brk": false,
+"t": "And there appeared unto them tongues parting asunder, like as of fire; and it sat upon each one of them."
+},
+{
+"v": 4,
+"k": "p",
+"brk": false,
+"t": "And they were all filled with the Holy Spirit, and began to speak with other tongues, as the Spirit gave them utterance."
+},
+{
+"v": 5,
+"k": "p",
+"brk": true,
+"t": "Now there were dwelling at Jerusalem Jews, devout men, from every nation under heaven."
+},
+{
+"v": 6,
+"k": "p",
+"brk": false,
+"t": "And when this sound was heard, the multitude came together, and were confounded, because that every man heard them speaking in his own language."
+},
+{
+"v": 7,
+"k": "p",
+"brk": false,
+"t": "And they were all amazed and marvelled, saying, Behold, are not all these that speak Galilæans?"
+},
+{
+"v": 8,
+"k": "p",
+"brk": false,
+"t": "And how hear we, every man in our own language wherein we were born?"
+},
+{
+"v": 9,
+"k": "p",
+"brk": false,
+"t": "Parthians and Medes and Elamites, and the dwellers in Mesopotamia, in Judæa and Cappadocia, in Pontus and Asia,"
+},
+{
+"v": 10,
+"k": "p",
+"brk": false,
+"t": "in Phrygia and Pamphylia, in Egypt and the parts of Libya about Cyrene, and sojourners from Rome, both Jews and proselytes,"
+},
+{
+"v": 11,
+"k": "p",
+"brk": false,
+"t": "Cretans and Arabians, we hear them speaking in our tongues the mighty works of God."
+},
+{
+"v": 12,
+"k": "p",
+"brk": false,
+"t": "And they were all amazed, and were perplexed, saying one to another, What meaneth this?"
+},
+{
+"v": 13,
+"k": "p",
+"brk": false,
+"t": "But others mocking said, They are filled with new wine."
+},
+{
+"v": 14,
+"k": "p",
+"brk": true,
+"t": "But Peter, standing up with the eleven, lifted up his voice, and spake forth unto them, saying, Ye men of Judæa, and all ye that dwell at Jerusalem, be this known unto you, and give ear unto my words."
+},
+{
+"v": 15,
+"k": "p",
+"brk": false,
+"t": "For these are not drunken, as ye suppose; seeing it is but the third hour of the day;"
+},
+{
+"v": 16,
+"k": "p",
+"brk": false,
+"t": "but this is that which hath been spoken through the prophet Joel:"
+},
+{
+"v": 17,
+"k": "q",
+"brk": true,
+"t": "And it shall be in the last days, saith God,"
+},
+{
+"v": 17,
+"k": "q",
+"brk": true,
+"t": "I will pour forth of my Spirit upon all flesh:"
+},
+{
+"v": 17,
+"k": "q",
+"brk": true,
+"t": "And your sons and your daughters shall prophesy,"
+},
+{
+"v": 17,
+"k": "q",
+"brk": true,
+"t": "And your young men shall see visions,"
+},
+{
+"v": 17,
+"k": "q",
+"brk": true,
+"t": "And your old men shall dream dreams:"
+},
+{
+"v": 18,
+"k": "q",
+"brk": true,
+"t": "Yea and on my servants and on my handmaidens in those days"
+},
+{
+"v": 18,
+"k": "q",
+"brk": true,
+"t": "Will I pour forth of my Spirit; and they shall prophesy."
+},
+{
+"v": 19,
+"k": "q",
+"brk": true,
+"t": "And I will show wonders in the heaven above,"
+},
+{
+"v": 19,
+"k": "q",
+"brk": true,
+"t": "And signs on the earth beneath;"
+},
+{
+"v": 19,
+"k": "q",
+"brk": true,
+"t": "Blood, and fire, and vapor of smoke:"
+},
+{
+"v": 20,
+"k": "q",
+"brk": true,
+"t": "The sun shall be turned into darkness,"
+},
+{
+"v": 20,
+"k": "q",
+"brk": true,
+"t": "And the moon into blood,"
+},
+{
+"v": 20,
+"k": "q",
+"brk": true,
+"t": "Before the day of the Lord come,"
+},
+{
+"v": 20,
+"k": "q",
+"brk": true,
+"t": "That great and notable day:"
+},
+{
+"v": 21,
+"k": "q",
+"brk": true,
+"t": "And it shall be, that whosoever shall call on the name of the Lord shall be saved."
+},
+{
+"v": 22,
+"k": "p",
+"brk": true,
+"t": "Ye men of Israel, hear these words: Jesus of Nazareth, a man approved of God unto you by mighty works and wonders and signs which God did by him in the midst of you, even as ye yourselves know;"
+},
+{
+"v": 23,
+"k": "p",
+"brk": false,
+"t": "him, being delivered up by the determinate counsel and foreknowledge of God, ye by the hand of lawless men did crucify and slay:"
+},
+{
+"v": 24,
+"k": "p",
+"brk": false,
+"t": "whom God raised up, having loosed the pangs of death: because it was not possible that he should be holden of it."
+},
+{
+"v": 25,
+"k": "p",
+"brk": false,
+"t": "For David saith concerning him,"
+},
+{
+"v": 25,
+"k": "q",
+"brk": true,
+"t": "I beheld the Lord always before my face;"
+},
+{
+"v": 25,
+"k": "q",
+"brk": true,
+"t": "For he is on my right hand, that I should not be moved:"
+},
+{
+"v": 26,
+"k": "q",
+"brk": true,
+"t": "Therefore my heart was glad, and my tongue rejoiced;"
+},
+{
+"v": 26,
+"k": "q",
+"brk": true,
+"t": "Moreover my flesh also shall dwell in hope:"
+},
+{
+"v": 27,
+"k": "q",
+"brk": true,
+"t": "Because thou wilt not leave my soul unto Hades,"
+},
+{
+"v": 27,
+"k": "q",
+"brk": true,
+"t": "Neither wilt thou give thy Holy One to see corruption."
+},
+{
+"v": 28,
+"k": "q",
+"brk": true,
+"t": "Thou madest known unto me the ways of life;"
+},
+{
+"v": 28,
+"k": "q",
+"brk": true,
+"t": "Thou shalt make me full of gladness with thy countenance."
+},
+{
+"v": 29,
+"k": "p",
+"brk": true,
+"t": "Brethren, I may say unto you freely of the patriarch David, that he both died and was buried, and his tomb is with us unto this day."
+},
+{
+"v": 30,
+"k": "p",
+"brk": false,
+"t": "Being therefore a prophet, and knowing that God had sworn with an oath to him, that of the fruit of his loins he would set one upon his throne;"
+},
+{
+"v": 31,
+"k": "p",
+"brk": false,
+"t": "he foreseeing this spake of the resurrection of the Christ, that neither was he left unto Hades, nor did his flesh see corruption."
+},
+{
+"v": 32,
+"k": "p",
+"brk": false,
+"t": "This Jesus did God raise up, whereof we all are witnesses."
+},
+{
+"v": 33,
+"k": "p",
+"brk": false,
+"t": "Being therefore by the right hand of God exalted, and having received of the Father the promise of the Holy Spirit, he hath poured forth this, which ye see and hear."
+},
+{
+"v": 34,
+"k": "p",
+"brk": false,
+"t": "For David ascended not into the heavens: but he saith himself,"
+},
+{
+"v": 34,
+"k": "q",
+"brk": true,
+"t": "The Lord said unto my Lord, Sit thou on my right hand,"
+},
+{
+"v": 35,
+"k": "q",
+"brk": true,
+"t": "Till I make thine enemies the footstool of thy feet."
+},
+{
+"v": 36,
+"k": "p",
+"brk": true,
+"t": "Let all the house of Israel therefore know assuredly, that God hath made him both Lord and Christ, this Jesus whom ye crucified."
+},
+{
+"v": 37,
+"k": "p",
+"brk": true,
+"t": "Now when they heard this, they were pricked in their heart, and said unto Peter and the rest of the apostles, Brethren, what shall we do?"
+},
+{
+"v": 38,
+"k": "p",
+"brk": false,
+"t": "And Peter said unto them, Repent ye, and be baptized every one of you in the name of Jesus Christ unto the remission of your sins; and ye shall receive the gift of the Holy Spirit."
+},
+{
+"v": 39,
+"k": "p",
+"brk": false,
+"t": "For to you is the promise, and to your children, and to all that are afar off, even as many as the Lord our God shall call unto him."
+},
+{
+"v": 40,
+"k": "p",
+"brk": false,
+"t": "And with many other words he testified, and exhorted them, saying, Save yourselves from this crooked generation."
+},
+{
+"v": 41,
+"k": "p",
+"brk": false,
+"t": "They then that received his word were baptized: and there were added unto them in that day about three thousand souls."
+},
+{
+"v": 42,
+"k": "p",
+"brk": false,
+"t": "And they continued stedfastly in the apostles’ teaching and fellowship, in the breaking of bread and the prayers."
+},
+{
+"v": 43,
+"k": "p",
+"brk": true,
+"t": "And fear came upon every soul: and many wonders and signs were done through the apostles."
+},
+{
+"v": 44,
+"k": "p",
+"brk": false,
+"t": "And all that believed were together, and had all things common;"
+},
+{
+"v": 45,
+"k": "p",
+"brk": false,
+"t": "and they sold their possessions and goods, and parted them to all, according as any man had need."
+},
+{
+"v": 46,
+"k": "p",
+"brk": false,
+"t": "And day by day, continuing stedfastly with one accord in the temple, and breaking bread at home, they took their food with gladness and singleness of heart,"
+},
+{
+"v": 47,
+"k": "p",
+"brk": false,
+"t": "praising God, and having favor with all the people. And the Lord added to them day by day those that were saved."
+}
+]
+}

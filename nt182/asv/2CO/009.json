@@ -1,0 +1,111 @@
+{
+"book": "2CO",
+"name": "2 Corinthians",
+"chapter": 9,
+"verses": 15,
+"omitted": {},
+"segments": [
+{
+"v": 1,
+"k": "p",
+"brk": true,
+"t": "For as touching the ministering to the saints, it is superfluous for me to write to you:"
+},
+{
+"v": 2,
+"k": "p",
+"brk": false,
+"t": "for I know your readiness, of which I glory on your behalf to them of Macedonia, that Achaia hath been prepared for a year past; and your zeal hath stirred up very many of them."
+},
+{
+"v": 3,
+"k": "p",
+"brk": false,
+"t": "But I have sent the brethren, that our glorying on your behalf may not be made void in this respect; that, even as I said, ye may be prepared:"
+},
+{
+"v": 4,
+"k": "p",
+"brk": false,
+"t": "lest by any means, if there come with me any of Macedonia and find you unprepared, we (that we say not, ye) should be put to shame in this confidence."
+},
+{
+"v": 5,
+"k": "p",
+"brk": false,
+"t": "I thought it necessary therefore to entreat the brethren, that they would go before unto you, and make up beforehand your aforepromised bounty, that the same might be ready as a matter of bounty, and not of extortion."
+},
+{
+"v": 6,
+"k": "p",
+"brk": true,
+"t": "But this I say, He that soweth sparingly shall reap also sparingly; and he that soweth bountifully shall reap also bountifully."
+},
+{
+"v": 7,
+"k": "p",
+"brk": false,
+"t": "Let each man do according as he hath purposed in his heart: not grudgingly, or of necessity: for God loveth a cheerful giver."
+},
+{
+"v": 8,
+"k": "p",
+"brk": false,
+"t": "And God is able to make all grace abound unto you; that ye, having always all sufficiency in everything, may abound unto every good work:"
+},
+{
+"v": 9,
+"k": "p",
+"brk": false,
+"t": "as it is written,"
+},
+{
+"v": 9,
+"k": "q",
+"brk": true,
+"t": "He hath scattered abroad, he hath given to the poor;"
+},
+{
+"v": 9,
+"k": "q",
+"brk": true,
+"t": "His righteousness abideth for ever."
+},
+{
+"v": 10,
+"k": "p",
+"brk": true,
+"t": "And he that supplieth seed to the sower and bread for food, shall supply and multiply your seed for sowing, and increase the fruits of your righteousness:"
+},
+{
+"v": 11,
+"k": "p",
+"brk": false,
+"t": "ye being enriched in everything unto all liberality, which worketh through us thanksgiving to God."
+},
+{
+"v": 12,
+"k": "p",
+"brk": false,
+"t": "For the ministration of this service not only filleth up the measure of the wants of the saints, but aboundeth also through many thanksgivings unto God;"
+},
+{
+"v": 13,
+"k": "p",
+"brk": false,
+"t": "seeing that through the proving of you by this ministration they glorify God for the obedience of your confession unto the gospel of Christ, and for the liberality of your contribution unto them and unto all;"
+},
+{
+"v": 14,
+"k": "p",
+"brk": false,
+"t": "while they themselves also, with supplication on your behalf, long after you by reason of the exceeding grace of God in you."
+},
+{
+"v": 15,
+"k": "p",
+"brk": false,
+"t": "Thanks be to God for his unspeakable gift."
+}
+]
+}
