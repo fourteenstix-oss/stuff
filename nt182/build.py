@@ -26,8 +26,15 @@ DIST = ROOT / "dist"
 
 
 # ---------------------------------------------------------------- markdown -> html
+def smart_quotes(s):
+    s = re.sub(r'(^|[\s(\[—–-])"', "\\1\u201c", s)
+    s = s.replace('"', "\u201d")
+    s = re.sub(r"(^|[\s(\[—–-])'", "\\1\u2018", s)
+    return s.replace("'", "\u2019")
+
+
 def inline(s):
-    s = html.escape(s, quote=False)
+    s = html.escape(smart_quotes(s), quote=False)
     s = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
     s = re.sub(r"(?<![\w*])\*(?!\s)(.+?)(?<!\s)\*(?![\w*])", r"<em>\1</em>", s)
     s = re.sub(r"\[(\d+)\] ?", r'<sup class="v">\1</sup>', s)
@@ -102,6 +109,7 @@ def lesson_html(md):
     if sep:
         c = md_to_html(comm)
         c = re.sub(r"<p><strong>Big idea:</strong>", '<p class="bigidea"><strong>Big idea:</strong>', c)
+        c = re.sub(r"<p><strong>Takeaway:</strong>", '<p class="takeaway"><strong>Takeaway:</strong>', c)
         c = re.sub(r"<p><strong>Reflect:</strong>", '<p class="reflect"><strong>Reflect:</strong>', c)
         body += '\n<section class="commentary">' + c + "</section>"
     return body

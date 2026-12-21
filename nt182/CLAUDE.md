@@ -16,7 +16,8 @@ Everything lives in `nt182/` inside the `stuff` repo. Develop on the branch name
 ## Rules that must not be broken
 - NEVER type scripture. The text block of every lesson is generated from `asv/`; the validator compares it to the store exactly.
 - Omitted verses keep their number and show the ASV margin note in italics (generated).
-- Lesson ≤ 2,200 words total (under 10 minutes). Commentary ~400–500 words; on long readings trim commentary, never text.
+- Self-paced (user feedback after samples): commentary ~1,200–1,700 words (validator warns outside 800–1,800); whole lesson ≤ 3,600 words. Never trim the text.
+- Depth over coverage: on meaty passages go deep on fewer verses; on straightforward ones cover more ground. The reading plan itself is unchanged.
 - Only **bold** and *italic* inline. No HTML, tables, links, code.
 
 ## Lesson format (exact)
@@ -35,7 +36,9 @@ Everything lives in `nt182/` inside the `stuff` repo. Develop on the branch name
 
 **Big idea:** one line.
 
-**1. <Title> (<verses>).** paragraph…   (3–4 numbered observations, each its own paragraph)
+**1. <Title> (<verses>).** paragraph…   (3–5 numbered sections; one or more paragraphs each)
+
+**Takeaway:** main takeaway + concrete application.   (closes every section, exactly one)
 
 **ASV vs. ESV**
 - one meaningful difference per line, or "- None of note."
@@ -49,7 +52,8 @@ Everything lives in `nt182/` inside the `stuff` repo. Develop on the branch name
 ## Commentary content
 - Lens: Jewish apocalyptic — the two ages, exile and restoration, kingdom of God, Second Temple context (Daniel, 1 Enoch, 4 Ezra, 2 Baruch, Qumran, Psalms of Solomon). Draw on John Harrigan / Daniel Training Network emphases (e.g. suffering before glory, Daniel's framework) where relevant, without inventing quotations.
 - Church fathers only where genuinely relevant, accurately, with the work's name. Never fabricate; if unsure, describe the view without naming a work.
-- Flowing, well-explained prose; prioritize, don't cover every section.
+- Flowing, well-explained prose. Explain the Jewish expectations behind a passage (e.g. Day 13: Elijah's return in Malachi, Sirach, Mishnah; the "not taste death" options and why) and land each section with its takeaway and application.
+- Quote OT/NT wording from the ASV (check it in asv/ or the USFM), not from memory.
 - ASV vs. ESV: only meaningful differences (sense, textual variants, archaic words whose meaning shifted). Quote at most a few ESV words.
 - Apocalyptic renderings, genuine cases only: aiōn = age; basileia = reign/kingdom; parousia = royal arrival; dikaiosynē = covenant justice; Son of Man = Daniel 7 figure; end of the age; Hebrew/LXX echoes.
 - Vary parallels and Reflect questions across neighboring days.
@@ -61,6 +65,6 @@ Progress: localStorage `nt182.progress` = {"12":"2026-12-21"}; export/import JSO
 Schedule hint: Day 1 = 2026-12-11 … Day 182 = 2027-06-10. Nothing locked.
 
 ## Workflow status
-1. Setup, ASV, shell — done. 2. Samples Day 1 and Day 13 — awaiting user approval.
+1. Setup, ASV, shell — done. 2. Samples Day 1 and Day 13 — revised once after feedback ("a little light"); awaiting approval of the revised depth.
 3. Then book by book: write commentary, `tools/new_lesson.py`, `python3 build.py --days <book range>`, commit per book.
 4. Finally: `python3 build.py --strict`, spot-check one lesson per book (citations, ESV quoting), write `QA_NOTES.md`.

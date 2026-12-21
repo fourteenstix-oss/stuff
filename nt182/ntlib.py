@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parent
 ASV_DIR = ROOT / "asv"
 LESSON_DIR = ROOT / "lessons"
 TOTAL_DAYS = 182
-WORD_LIMIT = 2200
+WORD_LIMIT = 3600          # self-paced: whole lesson incl. text
+COMMENTARY_MIN, COMMENTARY_MAX = 800, 1800
 
 # (USFM code, full name, plan abbreviation, chapter count)
 BOOKS = [
@@ -218,8 +219,17 @@ def validate_lesson(d, src):
     if not re.search(r"^\*\*Big idea:\*\* \S.*$", c, re.M):
         errs.append("missing '**Big idea:** ...' line")
     obs = re.findall(r"^\*\*(\d)\. [^\n]+? \(([^)\n]+)\)\.\*\* \S", c, re.M)
-    if not 3 <= len(obs) <= 4 or [int(o[0]) for o in obs] != list(range(1, len(obs) + 1)):
-        errs.append(f"need 3–4 numbered observations '**N. Title (verses).** ...' (found {len(obs)})")
+    if not 3 <= len(obs) <= 5 or [int(o[0]) for o in obs] != list(range(1, len(obs) + 1)):
+        errs.append(f"need 3–5 numbered sections '**N. Title (verses).** ...' (found {len(obs)})")
+    # each section closes with a takeaway paragraph, before the next section starts
+    starts = [m.start() for m in re.finditer(r"^\*\*\d\. ", c, re.M)] + [c.find("**ASV vs. ESV**")]
+    for k in range(len(starts) - 1):
+        chunk = c[starts[k]:starts[k + 1]]
+        if len(re.findall(r"^\*\*Takeaway:\*\* \S", chunk, re.M)) != 1:
+            errs.append(f"section {k + 1} needs exactly one '**Takeaway:** ...' paragraph at its end")
+        elif not re.search(r"^\*\*Takeaway:\*\* [^\n]+\s*$", chunk.rstrip() + "\n", re.M) or \
+                not chunk.rstrip().split("\n\n")[-1].startswith("**Takeaway:**"):
+            errs.append(f"section {k + 1}: the takeaway must be the section's last paragraph")
     m = re.search(r"^\*\*ASV vs\. ESV\*\*\n((?:- .+\n?)+)", c, re.M)
     if not m:
         errs.append("missing '**ASV vs. ESV**' with '- ' lines")
@@ -247,8 +257,8 @@ def validate_lesson(d, src):
     cw = words(c)
     if total > WORD_LIMIT:
         errs.append(f"lesson is {total} words (limit {WORD_LIMIT})")
-    if cw > 560:
-        warns.append(f"commentary is {cw} words (target 400–500)")
-    if cw < 300:
-        warns.append(f"commentary is only {cw} words")
+    if cw > COMMENTARY_MAX:
+        warns.append(f"commentary is {cw} words (target {COMMENTARY_MIN}–{COMMENTARY_MAX})")
+    if cw < COMMENTARY_MIN:
+        warns.append(f"commentary is only {cw} words (target {COMMENTARY_MIN}–{COMMENTARY_MAX})")
     return errs, warns, {"words": total, "commentary_words": cw, "text_words": words(text)}
