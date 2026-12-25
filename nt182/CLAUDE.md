@@ -65,6 +65,7 @@ Progress: localStorage `nt182.progress` = {"12":"2026-12-21"}; export/import JSO
 Schedule hint: Day 1 = 2026-12-11 … Day 182 = 2027-06-10. Nothing locked.
 
 ## Workflow status
-1. Setup, ASV, shell — done. 2. Samples Day 1 and Day 13 — revised once after feedback ("a little light"); awaiting approval of the revised depth.
+1. Setup, ASV, shell — done. 2. Samples Day 1 and Day 13 — revised after feedback ("a little light"); revised depth approved.
+   Progress: Matthew (Days 1–24) complete. Next: Mark (Day 25).
 3. Then book by book: write commentary, `tools/new_lesson.py`, `python3 build.py --days <book range>`, commit per book.
 4. Finally: `python3 build.py --strict`, spot-check one lesson per book (citations, ESV quoting), write `QA_NOTES.md`.
