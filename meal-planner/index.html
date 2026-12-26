@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>What can we cook</title>
+<meta name="claude:search" content="A pantry-based meal planner. You enter the ingredients you have and how much, and it lists meals for 6 that you can make now, plus meals you are short on with the exact missing amounts, active time and total time. Includes a 7-day plan, shopping list, use-by dates and your own recipes. Tomato red header with small drawn plates. Also: recipe finder, fridge inventory, grocery list.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1110);--ink:light-dark(#2a1210,#fbeeea);--soft:light-dark(#6d5450,#c9aca6);--line:light-dark(#ecdfdc,#46302d);--panel:light-dark(#fdf1ee,#2b1b19);
+--red:#c92f17;--redtx:light-dark(#b52a14,#ff9a85);--yel:#ffcb2e;--grn:light-dark(#24702b,#8fd694);--grnbg:light-dark(#e6f4e3,#1d3a20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0;text-wrap:balance}h2{font-size:26px}h3{font-size:19px;line-height:1.2}p{margin:0}
+.w{max-width:1160px;margin:auto;padding-inline:max(16px,3vw)}
+header{background:var(--red);color:#fff;padding-top:24px}
+header h1{font-size:clamp(32px,6vw,50px)}header p{margin-top:8px;max-width:62ch}
+nav{display:flex;gap:4px;margin-top:22px}
+nav a{flex:0 1 150px;text-align:center;color:#fff;text-decoration:none;font-weight:600;padding:11px 6px;border-radius:12px 12px 0 0;min-height:46px}
+nav a[aria-current]{background:var(--bg);color:var(--ink)}nav b{font-weight:600;opacity:.85}
+main{padding-block:24px 90px}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{background:var(--bg);border:1.5px solid light-dark(#b99f9a,#7d5f5a);border-radius:10px;min-height:44px;padding:8px 11px;width:100%}
+label{font-size:14px;font-weight:600;display:block}label>input,label>select,label>textarea{margin-top:3px;font-size:16px;font-weight:400}
+button{cursor:pointer;background:var(--panel);border:0;border-radius:10px;min-height:44px;padding:8px 14px;font-weight:600}
+button:hover{filter:brightness(.96)}button.go{background:var(--red);color:#fff}button.yel{background:var(--yel);color:#2a1210}button.txt{background:none;color:var(--redtx);padding-inline:6px}
+button[disabled]{opacity:.5}:focus-visible{outline:3px solid light-dark(#2a1210,#ffcb2e);outline-offset:2px}header :focus-visible{outline-color:var(--yel)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sp{justify-content:space-between}.soft{color:var(--soft);font-size:14.5px}.grow{flex:1}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.chk{display:inline-flex;gap:8px;align-items:center;min-height:44px;margin-right:12px;font-size:15px;font-weight:500}.chk input,.tick{width:22px;height:22px;min-height:0;margin:0!important;accent-color:var(--red);flex:none}
+section{margin-top:30px}section:first-child{margin-top:0}section>h2+p{margin-top:4px}
+.meals{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px;margin-top:10px}
+.meal{display:grid;grid-template-columns:84px 1fr auto;gap:4px 14px;padding:16px 0;border-bottom:1px solid var(--line);align-content:start}
+.meal>svg{width:84px;height:84px}.meal .name{background:none;padding:0;min-height:0;text-align:left;font:700 19px/1.2 Gabarito,sans-serif;display:block}.meal .name:hover{text-decoration:underline;filter:none}
+.fav{background:none;padding:0;width:44px;height:44px;margin:-10px -8px 0 0}.fav svg{width:22px;height:22px;fill:none;stroke:var(--redtx);stroke-width:2;vertical-align:middle}.fav[aria-pressed=true] svg{fill:var(--redtx)}
+.time{font-size:14.5px;margin-top:3px}.ok{color:var(--grn);font-weight:600}.no{color:var(--redtx);font-weight:600}
+.miss{margin:5px 0 0;padding:0;list-style:none;font-size:15px}.miss li::before{content:"+ ";color:var(--redtx);font-weight:700}
+.tag{display:inline-block;background:var(--yel);color:#2a1210;border-radius:6px;padding:1px 7px;font-size:13.5px;font-weight:600;margin-top:5px}
+.unlock{background:var(--yel);color:#2a1210;border-radius:16px;padding:18px;margin-top:26px}.unlock h2{font-size:22px}.unlock ul{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:4px 24px}.unlock li{display:flex;justify-content:space-between;align-items:center;gap:10px}.unlock button{background:#2a1210;color:#fff;flex:none}
+.list{list-style:none;margin:8px 0 0;padding:0}.list li{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;border-bottom:1px solid var(--line);padding:7px 0}
+.cols{columns:2 380px;column-gap:40px}.cols>section{break-inside:avoid;margin:0 0 24px}
+.step{display:flex;align-items:center;gap:2px;flex:none}.step button{width:44px;padding:0;font-size:20px}.step .amt{width:auto;min-width:92px;font-size:15.5px;background:none;padding:0 4px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.add{background:var(--panel);border-radius:16px;padding:16px;margin-bottom:26px}.addg{display:grid;grid-template-columns:2fr 90px 1fr 1fr auto;gap:10px;align-items:end;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips button{background:var(--bg);border:1.5px solid var(--line);font-weight:500;font-size:15px}.chips button[aria-pressed=true]{background:var(--grnbg);border-color:var(--grn);color:var(--grn);font-weight:600}
+.day{display:grid;grid-template-columns:120px 1fr;gap:6px 20px;border-bottom:1px solid var(--line);padding:16px 0}.pm{display:flex;flex-wrap:wrap;gap:8px 14px;padding-bottom:12px}.pm>svg{width:60px;height:60px;flex:none}.pm>div:nth-of-type(1){flex:1 1 210px}
+.empty{text-align:center;padding:30px 12px}.empty svg{width:130px}.empty .row{justify-content:center;margin-top:16px}.empty p{max-width:52ch;margin:8px auto 0}
+dialog{border:0;border-radius:18px;padding:0;width:min(740px,calc(100% - 20px));max-height:92dvh;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#2a1210aa}.dlg{padding:20px clamp(16px,4vw,30px) 26px}
+.hd{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:start}.hd>svg{width:96px;height:96px}.hd h2{font-size:clamp(24px,5vw,32px)}
+.big{display:flex;gap:28px;margin-top:8px}.big b{font:700 23px/1.1 Gabarito,sans-serif;display:block}
+.ing{list-style:none;padding:0;margin:8px 0 0}.ing li{display:grid;grid-template-columns:1fr auto;gap:0 14px;padding:7px 0;border-bottom:1px solid var(--line)}.ing span+span{text-align:right;font-size:15px}
+ol{padding-left:22px;margin:8px 0 0}ol li{padding:4px 0 4px 4px}ol li::marker{font-weight:700;color:var(--redtx)}
+.ir{display:grid;grid-template-columns:1fr 76px 100px 44px;gap:6px;margin-top:6px}.ir button{padding:0}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:#2a1210;color:#fff;border-radius:12px;padding:6px 8px 6px 16px;display:flex;gap:12px;align-items:center;width:max-content;max-width:calc(100% - 24px);border:1px solid #6d5450;z-index:5}#toast[hidden]{display:none}#toast button{background:var(--yel);color:#2a1210}
+#msg:not(:empty){background:var(--yel);color:#2a1210;padding:9px 0;font-size:15px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}[hidden]{display:none!important}
+@media(max-width:680px){.filters{grid-template-columns:1fr 1fr}.filters>:first-child{grid-column:1/-1}.filters>:last-child{grid-column:1/-1}.addg{grid-template-columns:1fr 1fr}.addg>:first-child,.addg>button{grid-column:1/-1}.day{grid-template-columns:1fr}.meal{grid-template-columns:68px 1fr auto}.meal>svg{width:68px;height:68px}nav{gap:0}nav a{font-size:15px;flex:1 1 auto;padding-inline:4px}.hd>svg{width:64px;height:64px}.ir{grid-template-columns:1fr 1fr 44px}.ir>:first-child{grid-column:1/-1}}
+</style></head><body>
+<header><div class="w"><h1 id="title">What can we cook</h1><p id="sub">Every meal is sized for 6 servings.</p>
+<nav aria-label="Sections"><a href="#meals">Meals</a><a href="#pantry">Pantry</a><a href="#plan">Plan <b id="np"></b></a><a href="#shopping">Shopping <b id="ns"></b></a></nav></div></header>
+<div id="msg" role="status"></div>
+<main class="w" id="main">
+<div id="v-meals">
+ <div class="filters"><label>Search meals or ingredients<input id="q" type="search" autocomplete="off"></label>
+ <label>Total time<select id="ft"><option value="">Any</option><option value="30">30 min or less</option><option value="45">45 min or less</option><option value="60">1 hour or less</option></select></label>
+ <label>Active time<select id="fa"><option value="">Any</option><option value="15">15 min or less</option><option value="20">20 min or less</option><option value="30">30 min or less</option></select></label>
+ <label>Sort by<select id="so"><option value="">Best match</option><option value="t">Shortest total time</option><option value="a">Least active time</option><option value="n">Name</option></select></label></div>
+ <div class="row"><label class="chk"><input type="checkbox" id="fb">Breakfast</label><label class="chk"><input type="checkbox" id="fl">Lunch</label><label class="chk"><input type="checkbox" id="fd">Dinner</label><label class="chk"><input type="checkbox" id="fm">Meatless</label><label class="chk"><input type="checkbox" id="ff">Favorites</label>
+ <button data-a="avoid">Foods to avoid<span id="nav"></span></button><button data-a="edit">Add your own meal</button></div>
+ <div id="meals" style="margin-top:22px"></div>
+</div>
+<div id="v-pantry" hidden>
+ <form class="add" id="addf"><h2>Add what you have</h2><div class="addg"><label>Ingredient<input id="an" autocomplete="off" placeholder="Type, e.g. ground beef" required></label><label>Amount<input id="aq" type="number" inputmode="decimal" min="0.01" step="any" value="1" required></label><label>Unit<select id="au"></select></label><label>Use by (optional)<input id="ax" type="date"></label><button class="go">Add</button></div><div class="chips" id="sug"></div><p class="soft" id="ahint"></p></form>
+ <div id="pantry"></div>
+</div>
+<div id="v-plan" hidden></div><div id="v-shopping" hidden></div>
+</main>
+<dialog id="dlg" aria-label="Details"><div class="dlg" id="dlgb"></div></dialog>
+<div id="toast" role="status" hidden><span></span><button data-a="undo">Undo</button></div>
+<datalist id="dl"></datalist>
+<script src="data.js"></script><script src="app.js"></script></body></html>

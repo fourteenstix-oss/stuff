@@ -16,3 +16,7 @@ Open `index.html` in any browser (no install, no server). Opened as a file, your
 - **Game stars**: give each player who played at most one star (two of each color per game: Blue = effort, White = Christlikeness, Red = defense, Grey = offense, Gold = sportsmanship). Name the game, press **Log game**, and the season table totals each player's stars. Logged games can be edited or removed.
 - **Plays tab**: four simple plays with step-by-step court diagrams. Against man-to-man: Give & Go and Pick & Roll. Against a zone (2-3): 1-3-1 Gaps and Overload. Spots match the game sheet: 1 = point (P), 2 and 3 = wings (W), 4 and 5 = forwards (F).
 - **team-plays.pdf**: a printable 4-page playbook (one play per page, every step drawn) to send to the team. The Plays tab has a button to download it.
+
+---
+
+The [meal-planner](meal-planner/README.md) folder holds a separate app that suggests meals from the ingredients you have.
