@@ -1,0 +1,141 @@
+{
+"book": "1TI",
+"name": "1 Timothy",
+"chapter": 3,
+"verses": 16,
+"omitted": {},
+"segments": [
+{
+"v": 1,
+"k": "p",
+"brk": true,
+"t": "Faithful is the saying, If a man seeketh the office of a bishop, he desireth a good work."
+},
+{
+"v": 2,
+"k": "p",
+"brk": false,
+"t": "The bishop therefore must be without reproach, the husband of one wife, temperate, sober-minded, orderly, given to hospitality, apt to teach;"
+},
+{
+"v": 3,
+"k": "p",
+"brk": false,
+"t": "no brawler, no striker; but gentle, not contentious, no lover of money;"
+},
+{
+"v": 4,
+"k": "p",
+"brk": false,
+"t": "one that ruleth well his own house, having his children in subjection with all gravity;"
+},
+{
+"v": 5,
+"k": "p",
+"brk": false,
+"t": "(but if a man knoweth not how to rule his own house, how shall he take care of the church of God?)"
+},
+{
+"v": 6,
+"k": "p",
+"brk": false,
+"t": "not a novice, lest being puffed up he fall into the condemnation of the devil."
+},
+{
+"v": 7,
+"k": "p",
+"brk": false,
+"t": "Moreover he must have good testimony from them that are without; lest he fall into reproach and the snare of the devil."
+},
+{
+"v": 8,
+"k": "p",
+"brk": false,
+"t": "Deacons in like manner must be grave, not double-tongued, not given to much wine, not greedy of filthy lucre;"
+},
+{
+"v": 9,
+"k": "p",
+"brk": false,
+"t": "holding the mystery of the faith in a pure conscience."
+},
+{
+"v": 10,
+"k": "p",
+"brk": false,
+"t": "And let these also first be proved; then let them serve as deacons, if they be blameless."
+},
+{
+"v": 11,
+"k": "p",
+"brk": false,
+"t": "Women in like manner must be grave, not slanderers, temperate, faithful in all things."
+},
+{
+"v": 12,
+"k": "p",
+"brk": false,
+"t": "Let deacons be husbands of one wife, ruling their children and their own houses well."
+},
+{
+"v": 13,
+"k": "p",
+"brk": false,
+"t": "For they that have served well as deacons gain to themselves a good standing, and great boldness in the faith which is in Christ Jesus."
+},
+{
+"v": 14,
+"k": "p",
+"brk": true,
+"t": "These things write I unto thee, hoping to come unto thee shortly;"
+},
+{
+"v": 15,
+"k": "p",
+"brk": false,
+"t": "but if I tarry long, that thou mayest know how men ought to behave themselves in the house of God, which is the church of the living God, the pillar and ground of the truth."
+},
+{
+"v": 16,
+"k": "p",
+"brk": false,
+"t": "And without controversy great is the mystery of godliness;"
+},
+{
+"v": 16,
+"k": "q",
+"brk": true,
+"t": "He who was manifested in the flesh,"
+},
+{
+"v": 16,
+"k": "q",
+"brk": true,
+"t": "Justified in the spirit,"
+},
+{
+"v": 16,
+"k": "q",
+"brk": true,
+"t": "Seen of angels,"
+},
+{
+"v": 16,
+"k": "q",
+"brk": true,
+"t": "Preached among the nations,"
+},
+{
+"v": 16,
+"k": "q",
+"brk": true,
+"t": "Believed on in the world,"
+},
+{
+"v": 16,
+"k": "q",
+"brk": true,
+"t": "Received up in glory."
+}
+]
+}

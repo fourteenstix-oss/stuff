@@ -1,0 +1,297 @@
+{
+"book": "MAT",
+"name": "Matthew",
+"chapter": 5,
+"verses": 48,
+"omitted": {},
+"segments": [
+{
+"v": 1,
+"k": "p",
+"brk": true,
+"t": "And seeing the multitudes, he went up into the mountain: and when he had sat down, his disciples came unto him:"
+},
+{
+"v": 2,
+"k": "p",
+"brk": false,
+"t": "and he opened his mouth and taught them, saying,"
+},
+{
+"v": 3,
+"k": "p",
+"brk": true,
+"t": "Blessed are the poor in spirit: for theirs is the kingdom of heaven."
+},
+{
+"v": 4,
+"k": "p",
+"brk": true,
+"t": "Blessed are they that mourn: for they shall be comforted."
+},
+{
+"v": 5,
+"k": "p",
+"brk": true,
+"t": "Blessed are the meek: for they shall inherit the earth."
+},
+{
+"v": 6,
+"k": "p",
+"brk": true,
+"t": "Blessed are they that hunger and thirst after righteousness: for they shall be filled."
+},
+{
+"v": 7,
+"k": "p",
+"brk": true,
+"t": "Blessed are the merciful: for they shall obtain mercy."
+},
+{
+"v": 8,
+"k": "p",
+"brk": true,
+"t": "Blessed are the pure in heart: for they shall see God."
+},
+{
+"v": 9,
+"k": "p",
+"brk": true,
+"t": "Blessed are the peacemakers: for they shall be called sons of God."
+},
+{
+"v": 10,
+"k": "p",
+"brk": true,
+"t": "Blessed are they that have been persecuted for righteousness’ sake: for theirs is the kingdom of heaven."
+},
+{
+"v": 11,
+"k": "p",
+"brk": false,
+"t": "Blessed are ye when men shall reproach you, and persecute you, and say all manner of evil against you falsely, for my sake."
+},
+{
+"v": 12,
+"k": "p",
+"brk": false,
+"t": "Rejoice, and be exceeding glad: for great is your reward in heaven: for so persecuted they the prophets that were before you."
+},
+{
+"v": 13,
+"k": "p",
+"brk": true,
+"t": "Ye are the salt of the earth: but if the salt have lost its savor, wherewith shall it be salted? it is thenceforth good for nothing, but to be cast out and trodden under foot of men."
+},
+{
+"v": 14,
+"k": "p",
+"brk": false,
+"t": "Ye are the light of the world. A city set on a hill cannot be hid."
+},
+{
+"v": 15,
+"k": "p",
+"brk": false,
+"t": "Neither do men light a lamp, and put it under the bushel, but on the stand; and it shineth unto all that are in the house."
+},
+{
+"v": 16,
+"k": "p",
+"brk": false,
+"t": "Even so let your light shine before men; that they may see your good works, and glorify your Father who is in heaven."
+},
+{
+"v": 17,
+"k": "p",
+"brk": true,
+"t": "Think not that I came to destroy the law or the prophets: I came not to destroy, but to fulfil."
+},
+{
+"v": 18,
+"k": "p",
+"brk": false,
+"t": "For verily I say unto you, Till heaven and earth pass away, one jot or one tittle shall in no wise pass away from the law, till all things be accomplished."
+},
+{
+"v": 19,
+"k": "p",
+"brk": false,
+"t": "Whosoever therefore shall break one of these least commandments, and shall teach men so, shall be called least in the kingdom of heaven: but whosoever shall do and teach them, he shall be called great in the kingdom of heaven."
+},
+{
+"v": 20,
+"k": "p",
+"brk": false,
+"t": "For I say unto you, that except your righteousness shall exceed the righteousness of the scribes and Pharisees, ye shall in no wise enter into the kingdom of heaven."
+},
+{
+"v": 21,
+"k": "p",
+"brk": true,
+"t": "Ye have heard that it was said to them of old time, Thou shalt not kill; and whosoever shall kill shall be in danger of the judgment:"
+},
+{
+"v": 22,
+"k": "p",
+"brk": false,
+"t": "but I say unto you, that every one who is angry with his brother shall be in danger of the judgment; and whosoever shall say to his brother, Raca, shall be in danger of the council; and whosoever shall say, Thou fool, shall be in danger of the hell of fire."
+},
+{
+"v": 23,
+"k": "p",
+"brk": false,
+"t": "If therefore thou art offering thy gift at the altar, and there rememberest that thy brother hath aught against thee,"
+},
+{
+"v": 24,
+"k": "p",
+"brk": false,
+"t": "leave there thy gift before the altar, and go thy way, first be reconciled to thy brother, and then come and offer thy gift."
+},
+{
+"v": 25,
+"k": "p",
+"brk": false,
+"t": "Agree with thine adversary quickly, while thou art with him in the way; lest haply the adversary deliver thee to the judge, and the judge deliver thee to the officer, and thou be cast into prison."
+},
+{
+"v": 26,
+"k": "p",
+"brk": false,
+"t": "Verily I say unto thee, Thou shalt by no means come out thence, till thou have paid the last farthing."
+},
+{
+"v": 27,
+"k": "p",
+"brk": true,
+"t": "Ye have heard that it was said, Thou shalt not commit adultery:"
+},
+{
+"v": 28,
+"k": "p",
+"brk": false,
+"t": "but I say unto you, that every one that looketh on a woman to lust after her hath committed adultery with her already in his heart."
+},
+{
+"v": 29,
+"k": "p",
+"brk": false,
+"t": "And if thy right eye causeth thee to stumble, pluck it out, and cast it from thee: for it is profitable for thee that one of thy members should perish, and not thy whole body be cast into hell."
+},
+{
+"v": 30,
+"k": "p",
+"brk": false,
+"t": "And if thy right hand causeth thee to stumble, cut it off, and cast it from thee: for it is profitable for thee that one of thy members should perish, and not thy whole body go into hell."
+},
+{
+"v": 31,
+"k": "p",
+"brk": false,
+"t": "It was said also, Whosoever shall put away his wife, let him give her a writing of divorcement:"
+},
+{
+"v": 32,
+"k": "p",
+"brk": false,
+"t": "but I say unto you, that every one that putteth away his wife, saving for the cause of fornication, maketh her an adulteress: and whosoever shall marry her when she is put away committeth adultery."
+},
+{
+"v": 33,
+"k": "p",
+"brk": true,
+"t": "Again, ye have heard that it was said to them of old time, Thou shalt not forswear thyself, but shalt perform unto the Lord thine oaths:"
+},
+{
+"v": 34,
+"k": "p",
+"brk": false,
+"t": "but I say unto you, Swear not at all; neither by the heaven, for it is the throne of God;"
+},
+{
+"v": 35,
+"k": "p",
+"brk": false,
+"t": "nor by the earth, for it is the footstool of his feet; nor by Jerusalem, for it is the city of the great King."
+},
+{
+"v": 36,
+"k": "p",
+"brk": false,
+"t": "Neither shalt thou swear by thy head, for thou canst not make one hair white or black."
+},
+{
+"v": 37,
+"k": "p",
+"brk": false,
+"t": "But let your speech be, Yea, yea; Nay, nay: and whatsoever is more than these is of the evil one."
+},
+{
+"v": 38,
+"k": "p",
+"brk": true,
+"t": "Ye have heard that it was said, An eye for an eye, and a tooth for a tooth:"
+},
+{
+"v": 39,
+"k": "p",
+"brk": false,
+"t": "but I say unto you, Resist not him that is evil: but whosoever smiteth thee on thy right cheek, turn to him the other also."
+},
+{
+"v": 40,
+"k": "p",
+"brk": false,
+"t": "And if any man would go to law with thee, and take away thy coat, let him have thy cloak also."
+},
+{
+"v": 41,
+"k": "p",
+"brk": false,
+"t": "And whosoever shall compel thee to go one mile, go with him two."
+},
+{
+"v": 42,
+"k": "p",
+"brk": false,
+"t": "Give to him that asketh thee, and from him that would borrow of thee turn not thou away."
+},
+{
+"v": 43,
+"k": "p",
+"brk": true,
+"t": "Ye have heard that it was said, Thou shalt love thy neighbor, and hate thine enemy:"
+},
+{
+"v": 44,
+"k": "p",
+"brk": false,
+"t": "but I say unto you, Love your enemies, and pray for them that persecute you;"
+},
+{
+"v": 45,
+"k": "p",
+"brk": false,
+"t": "that ye may be sons of your Father who is in heaven: for he maketh his sun to rise on the evil and the good, and sendeth rain on the just and the unjust."
+},
+{
+"v": 46,
+"k": "p",
+"brk": false,
+"t": "For if ye love them that love you, what reward have ye? do not even the publicans the same?"
+},
+{
+"v": 47,
+"k": "p",
+"brk": false,
+"t": "And if ye salute your brethren only, what do ye more than others? do not even the Gentiles the same?"
+},
+{
+"v": 48,
+"k": "p",
+"brk": false,
+"t": "Ye therefore shall be perfect, as your heavenly Father is perfect."
+}
+]
+}

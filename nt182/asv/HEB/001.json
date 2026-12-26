@@ -1,0 +1,207 @@
+{
+"book": "HEB",
+"name": "Hebrews",
+"chapter": 1,
+"verses": 14,
+"omitted": {},
+"segments": [
+{
+"v": 1,
+"k": "p",
+"brk": true,
+"t": "God, having of old time spoken unto the fathers in the prophets by divers portions and in divers manners,"
+},
+{
+"v": 2,
+"k": "p",
+"brk": false,
+"t": "hath at the end of these days spoken unto us in his Son, whom he appointed heir of all things, through whom also he made the worlds;"
+},
+{
+"v": 3,
+"k": "p",
+"brk": false,
+"t": "who being the effulgence of his glory, and the very image of his substance, and upholding all things by the word of his power, when he had made purification of sins, sat down on the right hand of the Majesty on high;"
+},
+{
+"v": 4,
+"k": "p",
+"brk": false,
+"t": "having become by so much better than the angels, as he hath inherited a more excellent name than they."
+},
+{
+"v": 5,
+"k": "p",
+"brk": false,
+"t": "For unto which of the angels said he at any time,"
+},
+{
+"v": 5,
+"k": "q",
+"brk": true,
+"t": "Thou art my Son,"
+},
+{
+"v": 5,
+"k": "q",
+"brk": true,
+"t": "This day have I begotten thee?"
+},
+{
+"v": 5,
+"k": "p",
+"brk": true,
+"t": "and again,"
+},
+{
+"v": 5,
+"k": "q",
+"brk": true,
+"t": "I will be to him a Father,"
+},
+{
+"v": 5,
+"k": "q",
+"brk": true,
+"t": "And he shall be to me a Son?"
+},
+{
+"v": 6,
+"k": "p",
+"brk": true,
+"t": "And when he again bringeth in the firstborn into the world he saith, And let all the angels of God worship him."
+},
+{
+"v": 7,
+"k": "p",
+"brk": false,
+"t": "And of the angels he saith,"
+},
+{
+"v": 7,
+"k": "q",
+"brk": true,
+"t": "Who maketh his angels winds,"
+},
+{
+"v": 7,
+"k": "q",
+"brk": true,
+"t": "And his ministers a flame of fire:"
+},
+{
+"v": 8,
+"k": "p",
+"brk": true,
+"t": "but of the Son he saith,"
+},
+{
+"v": 8,
+"k": "q",
+"brk": true,
+"t": "Thy throne, O God, is for ever and ever;"
+},
+{
+"v": 8,
+"k": "q",
+"brk": true,
+"t": "And the sceptre of uprightness is the sceptre of thy kingdom."
+},
+{
+"v": 9,
+"k": "q",
+"brk": true,
+"t": "Thou hast loved righteousness, and hated iniquity;"
+},
+{
+"v": 9,
+"k": "q",
+"brk": true,
+"t": "Therefore God, thy God, hath anointed thee"
+},
+{
+"v": 9,
+"k": "q",
+"brk": true,
+"t": "With the oil of gladness above thy fellows."
+},
+{
+"v": 10,
+"k": "p",
+"brk": true,
+"t": "And,"
+},
+{
+"v": 10,
+"k": "q",
+"brk": true,
+"t": "Thou, Lord, in the beginning didst lay the foundation of the earth,"
+},
+{
+"v": 10,
+"k": "q",
+"brk": true,
+"t": "And the heavens are the works of thy hands:"
+},
+{
+"v": 11,
+"k": "q",
+"brk": true,
+"t": "They shall perish; but thou continuest:"
+},
+{
+"v": 11,
+"k": "q",
+"brk": true,
+"t": "And they all shall wax old as doth a garment;"
+},
+{
+"v": 12,
+"k": "q",
+"brk": true,
+"t": "And as a mantle shalt thou roll them up,"
+},
+{
+"v": 12,
+"k": "q",
+"brk": true,
+"t": "As a garment, and they shall be changed:"
+},
+{
+"v": 12,
+"k": "q",
+"brk": true,
+"t": "But thou art the same,"
+},
+{
+"v": 12,
+"k": "q",
+"brk": true,
+"t": "And thy years shall not fail."
+},
+{
+"v": 13,
+"k": "p",
+"brk": true,
+"t": "But of which of the angels hath he said at any time,"
+},
+{
+"v": 13,
+"k": "q",
+"brk": true,
+"t": "Sit thou on my right hand,"
+},
+{
+"v": 13,
+"k": "q",
+"brk": true,
+"t": "Till I make thine enemies the footstool of thy feet?"
+},
+{
+"v": 14,
+"k": "p",
+"brk": true,
+"t": "Are they not all ministering spirits, sent forth to do service for the sake of them that shall inherit salvation?"
+}
+]
+}

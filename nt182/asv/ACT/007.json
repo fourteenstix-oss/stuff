@@ -1,0 +1,423 @@
+{
+"book": "ACT",
+"name": "Acts",
+"chapter": 7,
+"verses": 60,
+"omitted": {},
+"segments": [
+{
+"v": 1,
+"k": "p",
+"brk": true,
+"t": "And the high priest said, Are these things so?"
+},
+{
+"v": 2,
+"k": "p",
+"brk": false,
+"t": "And he said,"
+},
+{
+"v": 2,
+"k": "p",
+"brk": true,
+"t": "Brethren and fathers, hearken: The God of glory appeared unto our father Abraham, when he was in Mesopotamia, before he dwelt in Haran,"
+},
+{
+"v": 3,
+"k": "p",
+"brk": false,
+"t": "and said unto him, Get thee out of thy land, and from thy kindred, and come into the land which I shall show thee."
+},
+{
+"v": 4,
+"k": "p",
+"brk": false,
+"t": "Then came he out of the land of the Chaldæans, and dwelt in Haran: and from thence, when his father was dead, God removed him into this land, wherein ye now dwell:"
+},
+{
+"v": 5,
+"k": "p",
+"brk": false,
+"t": "and he gave him none inheritance in it, no, not so much as to set his foot on: and he promised that he would give it to him in possession, and to his seed after him, when as yet he had no child."
+},
+{
+"v": 6,
+"k": "p",
+"brk": false,
+"t": "And God spake on this wise, that his seed should sojourn in a strange land, and that they should bring them into bondage, and treat them ill, four hundred years."
+},
+{
+"v": 7,
+"k": "p",
+"brk": false,
+"t": "And the nation to which they shall be in bondage will I judge, said God: and after that shall they come forth, and serve me in this place."
+},
+{
+"v": 8,
+"k": "p",
+"brk": false,
+"t": "And he gave him the covenant of circumcision: and so Abraham begat Isaac, and circumcised him the eighth day; and Isaac begat Jacob, and Jacob the twelve patriarchs."
+},
+{
+"v": 9,
+"k": "p",
+"brk": false,
+"t": "And the patriarchs, moved with jealousy against Joseph, sold him into Egypt: and God was with him,"
+},
+{
+"v": 10,
+"k": "p",
+"brk": false,
+"t": "and delivered him out of all his afflictions, and gave him favor and wisdom before Pharaoh king of Egypt; and he made him governor over Egypt and all his house."
+},
+{
+"v": 11,
+"k": "p",
+"brk": false,
+"t": "Now there came a famine over all Egypt and Canaan, and great affliction: and our fathers found no sustenance."
+},
+{
+"v": 12,
+"k": "p",
+"brk": false,
+"t": "But when Jacob heard that there was grain in Egypt, he sent forth our fathers the first time."
+},
+{
+"v": 13,
+"k": "p",
+"brk": false,
+"t": "And at the second time Joseph was made known to his brethren; and Joseph’s race became manifest unto Pharaoh."
+},
+{
+"v": 14,
+"k": "p",
+"brk": false,
+"t": "And Joseph sent, and called to him Jacob his father, and all his kindred, threescore and fifteen souls."
+},
+{
+"v": 15,
+"k": "p",
+"brk": false,
+"t": "And Jacob went down into Egypt; and he died, himself and our fathers;"
+},
+{
+"v": 16,
+"k": "p",
+"brk": false,
+"t": "and they were carried over unto Shechem, and laid in the tomb that Abraham bought for a price in silver of the sons of Hamor in Shechem."
+},
+{
+"v": 17,
+"k": "p",
+"brk": false,
+"t": "But as the time of the promise drew nigh which God vouchsafed unto Abraham, the people grew and multiplied in Egypt,"
+},
+{
+"v": 18,
+"k": "p",
+"brk": false,
+"t": "till there arose another king over Egypt, who knew not Joseph."
+},
+{
+"v": 19,
+"k": "p",
+"brk": false,
+"t": "The same dealt craftily with our race, and ill-treated our fathers, that they should cast out their babes to the end they might not live."
+},
+{
+"v": 20,
+"k": "p",
+"brk": false,
+"t": "At which season Moses was born, and was exceeding fair; and he was nourished three months in his father’s house:"
+},
+{
+"v": 21,
+"k": "p",
+"brk": false,
+"t": "and when he was cast out, Pharaoh’s daughter took him up, and nourished him for her own son."
+},
+{
+"v": 22,
+"k": "p",
+"brk": false,
+"t": "And Moses was instructed in all the wisdom of the Egyptians; and he was mighty in his words and works."
+},
+{
+"v": 23,
+"k": "p",
+"brk": false,
+"t": "But when he was well-nigh forty years old, it came into his heart to visit his brethren the children of Israel."
+},
+{
+"v": 24,
+"k": "p",
+"brk": false,
+"t": "And seeing one of them suffer wrong, he defended him, and avenged him that was oppressed, smiting the Egyptian:"
+},
+{
+"v": 25,
+"k": "p",
+"brk": false,
+"t": "and he supposed that his brethren understood that God by his hand was giving them deliverance; but they understood not."
+},
+{
+"v": 26,
+"k": "p",
+"brk": false,
+"t": "And the day following he appeared unto them as they strove, and would have set them at one again, saying, Sirs, ye are brethren; why do ye wrong one to another?"
+},
+{
+"v": 27,
+"k": "p",
+"brk": false,
+"t": "But he that did his neighbor wrong thrust him away, saying, Who made thee a ruler and a judge over us?"
+},
+{
+"v": 28,
+"k": "p",
+"brk": false,
+"t": "Wouldest thou kill me, as thou killedst the Egyptian yesterday?"
+},
+{
+"v": 29,
+"k": "p",
+"brk": false,
+"t": "And Moses fled at this saying, and became a sojourner in the land of Midian, where he begat two sons."
+},
+{
+"v": 30,
+"k": "p",
+"brk": false,
+"t": "And when forty years were fulfilled, an angel appeared to him in the wilderness of mount Sinai, in a flame of fire in a bush."
+},
+{
+"v": 31,
+"k": "p",
+"brk": false,
+"t": "And when Moses saw it, he wondered at the sight: and as he drew near to behold, there came a voice of the Lord,"
+},
+{
+"v": 32,
+"k": "p",
+"brk": false,
+"t": "I am the God of thy fathers, the God of Abraham, and of Isaac, and of Jacob. And Moses trembled, and durst not behold."
+},
+{
+"v": 33,
+"k": "p",
+"brk": false,
+"t": "And the Lord said unto him, Loose the shoes from thy feet: for the place whereon thou standest is holy ground."
+},
+{
+"v": 34,
+"k": "p",
+"brk": false,
+"t": "I have surely seen the affliction of my people that is in Egypt, and have heard their groaning, and I am come down to deliver them: and now come, I will send thee into Egypt."
+},
+{
+"v": 35,
+"k": "p",
+"brk": false,
+"t": "This Moses whom they refused, saying, Who made thee a ruler and a judge? him hath God sent to be both a ruler and a deliverer with the hand of the angel that appeared to him in the bush."
+},
+{
+"v": 36,
+"k": "p",
+"brk": false,
+"t": "This man led them forth, having wrought wonders and signs in Egypt, and in the Red sea, and in the wilderness forty years."
+},
+{
+"v": 37,
+"k": "p",
+"brk": false,
+"t": "This is that Moses, who said unto the children of Israel, A prophet shall God raise up unto you from among your brethren, like unto me."
+},
+{
+"v": 38,
+"k": "p",
+"brk": false,
+"t": "This is he that was in the church in the wilderness with the angel that spake to him in the mount Sinai, and with our fathers: who received living oracles to give unto us:"
+},
+{
+"v": 39,
+"k": "p",
+"brk": false,
+"t": "to whom our fathers would not be obedient, but thrust him from them, and turned back in their hearts unto Egypt,"
+},
+{
+"v": 40,
+"k": "p",
+"brk": false,
+"t": "saying unto Aaron, Make us gods that shall go before us: for as for this Moses, who led us forth out of the land of Egypt, we know not what is become of him."
+},
+{
+"v": 41,
+"k": "p",
+"brk": false,
+"t": "And they made a calf in those days, and brought a sacrifice unto the idol, and rejoiced in the works of their hands."
+},
+{
+"v": 42,
+"k": "p",
+"brk": false,
+"t": "But God turned, and gave them up to serve the host of heaven; as it is written in the book of the prophets,"
+},
+{
+"v": 42,
+"k": "q",
+"brk": true,
+"t": "Did ye offer unto me slain beasts and sacrifices"
+},
+{
+"v": 42,
+"k": "q",
+"brk": true,
+"t": "Forty years in the wilderness, O house of Israel?"
+},
+{
+"v": 43,
+"k": "q",
+"brk": true,
+"t": "And ye took up the tabernacle of Moloch,"
+},
+{
+"v": 43,
+"k": "q",
+"brk": true,
+"t": "And the star of the god Rephan,"
+},
+{
+"v": 43,
+"k": "q",
+"brk": true,
+"t": "The figures which ye made to worship them:"
+},
+{
+"v": 43,
+"k": "q",
+"brk": true,
+"t": "And I will carry you away beyond Babylon."
+},
+{
+"v": 44,
+"k": "p",
+"brk": true,
+"t": "Our fathers had the tabernacle of the testimony in the wilderness, even as he appointed who spake unto Moses, that he should make it according to the figure that he had seen."
+},
+{
+"v": 45,
+"k": "p",
+"brk": false,
+"t": "Which also our fathers, in their turn, brought in with Joshua when they entered on the possession of the nations, that God thrust out before the face of our fathers, unto the days of David;"
+},
+{
+"v": 46,
+"k": "p",
+"brk": false,
+"t": "who found favor in the sight of God, and asked to find a habitation for the God of Jacob."
+},
+{
+"v": 47,
+"k": "p",
+"brk": false,
+"t": "But Solomon built him a house."
+},
+{
+"v": 48,
+"k": "p",
+"brk": false,
+"t": "Howbeit the Most High dwelleth not in houses made with hands; as saith the prophet,"
+},
+{
+"v": 49,
+"k": "q",
+"brk": true,
+"t": "The heaven is my throne,"
+},
+{
+"v": 49,
+"k": "q",
+"brk": true,
+"t": "And the earth the footstool of my feet:"
+},
+{
+"v": 49,
+"k": "q",
+"brk": true,
+"t": "What manner of house will ye build me? saith the Lord:"
+},
+{
+"v": 49,
+"k": "q",
+"brk": true,
+"t": "Or what is the place of my rest?"
+},
+{
+"v": 50,
+"k": "q",
+"brk": true,
+"t": "Did not my hand make all these things?"
+},
+{
+"v": 51,
+"k": "p",
+"brk": true,
+"t": "Ye stiffnecked and uncircumcised in heart and ears, ye do always resist the Holy Spirit: as your fathers did, so do ye."
+},
+{
+"v": 52,
+"k": "p",
+"brk": false,
+"t": "Which of the prophets did not your fathers persecute? and they killed them that showed before of the coming of the Righteous One; of whom ye have now become betrayers and murderers;"
+},
+{
+"v": 53,
+"k": "p",
+"brk": false,
+"t": "ye who received the law as it was ordained by angels, and kept it not."
+},
+{
+"v": 54,
+"k": "p",
+"brk": true,
+"t": "Now when they heard these things, they were cut to the heart, and they gnashed on him with their teeth."
+},
+{
+"v": 55,
+"k": "p",
+"brk": false,
+"t": "But he, being full of the Holy Spirit, looked up stedfastly into heaven, and saw the glory of God, and Jesus standing on the right hand of God,"
+},
+{
+"v": 56,
+"k": "p",
+"brk": false,
+"t": "and said, Behold, I see the heavens opened, and the Son of man standing on the right hand of God."
+},
+{
+"v": 57,
+"k": "p",
+"brk": false,
+"t": "But they cried out with a loud voice, and stopped their ears, and rushed upon him with one accord;"
+},
+{
+"v": 58,
+"k": "p",
+"brk": false,
+"t": "and they cast him out of the city, and stoned him: and the witnesses laid down their garments at the feet of a young man named Saul."
+},
+{
+"v": 59,
+"k": "p",
+"brk": false,
+"t": "And they stoned Stephen, calling upon the Lord, and saying, Lord Jesus, receive my spirit."
+},
+{
+"v": 60,
+"k": "p",
+"brk": false,
+"t": "And he kneeled down, and cried with a loud voice, Lord, lay not this sin to their charge. And when he had said this, he fell asleep."
+}
+]
+}
